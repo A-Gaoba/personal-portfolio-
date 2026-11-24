@@ -52,6 +52,8 @@ export type ResourceText = {
   tiers?: { ram: string; title: string; models: { name: string; size: string; command: string; url: string }[]; notes?: string[] }[]
   /** Optional closing notes (e.g. sources), each with an optional link. */
   footnotes?: { title: string; text: string; link?: { label: string; url: string } }[]
+  /** Optional heading for the links section of a reel resource (defaults to the site string "Official references"). */
+  linksTitle?: string
 }
 
 export type GuideStep = {
@@ -95,8 +97,147 @@ export type ReelResource = Extract<Resource, { thumbnail: string }>
 export const isReelResource = (resource: Resource): resource is ReelResource => "thumbnail" in resource
 
 const SKILLS_REPO = "https://github.com/Jakeschincariol/instagram-agent-skill"
+const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
+  {
+    // The «SKILL» gift of the reel ai-reels-6-steps (D:/GAOBA-Content-Studio/content/reels/ai-reels-6-steps).
+    // Every claim below comes from the repository's README.md and docs/TEST-REPORT.md (read 2026-11-24);
+    // thumbnail.png is that reel's GAOBA_REEL/thumbnail/thumbnail.png. The DM's «التفاصيل» button opens this page.
+    slug: "reel-maker-lite",
+    category: "tool",
+    published: "2026-11-24",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/reel-maker-lite/og-ar.png",
+      en: "/resources/reel-maker-lite/og-en.png",
+    },
+    thumbnail: "/resources/reel-maker-lite/thumbnail.png",
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "reel-maker", locale: "ar" },
+    text: {
+      ar: {
+        title: "Reel Maker Lite: أول ريل متحرك لك بـ Claude Code",
+        description:
+          "نسخة مجانية ومبسّطة من نفس طريقة الخطوات الست اللي في الريل: مجلد جاهز تفتحه في Claude Code، تكتب موضوع الريل في سطر واحد، ويطلع لك فيديو MP4 عمودي بنصوص متحركة.",
+        fileLanguage: "العربية",
+        imageAlt: "غلاف ريل «ست خطوات لريل متحرك بـ Claude Code» من GAOBA AI",
+        ogTagline: "نسخة مجانية ومبسّطة من الخطوات الست",
+        ogChips: ["مجانية · MIT", "Claude Code", "ست خطوات"],
+        intro: [
+          "GAOBA AI Reel Maker Lite نسخة مجانية ومبسّطة من نفس طريقة الخطوات الست اللي في الريل، وليست النظام الكامل اللي تُصنع به ريلز GAOBA AI. مفتوحة المصدر برخصة MIT على GitHub.",
+          "بعد تجهيز يتم مرة واحدة، تكتب موضوع الريل في سطر واحد، وClaude يكتب النص ويبني المشاهد ويراجع صورها ويصدّر فيديو 1080×1920 في مجلد out. ولو شي ما عجبك، تقول له بكلامك العادي ويعدّل.",
+        ],
+        note: "تشتغل على الكمبيوتر (Windows أو Mac)، مش على الجوال. لو فاتح الصفحة من جوالك، افتحها لاحقًا من الكمبيوتر على الرابط القصير: gaoba.vercel.app/r/reel-maker",
+        requirements: [
+          "كمبيوتر Windows أو Mac. اختُبرت النسخة على Windows 11 فقط.",
+          "تطبيق Claude للكمبيوتر بخطة تشمل Claude Code: غير متاح في الخطة المجانية، ويحتاج Pro أو أعلى حسب صفحة الأسعار وقت الكتابة.",
+          "Node.js نسخة LTS، تنزّله أنت مرة واحدة (مجاني).",
+          "إنترنت و2 GB مساحة فاضية.",
+        ],
+        benefits: [
+          "الخطوات الست نفسها: تطبيق الكمبيوتر، المجلد، محادثة Local، فحص الجهاز، سطر واحد بموضوع الريل، ثم التعديل بالكلام.",
+          "ستة قوالب مشاهد جاهزة: افتتاحية، فكرة، خطوات، رقم، مقارنة، ودعوة في النهاية.",
+          "الصوت اختياري: صوتك أنت من الجوال (مختبر)، أو حسابك في ElevenLabs (غير مختبر).",
+          "دليل مصوّر بالعربي، ومثال MP4 جاهز، وتقرير اختبار يقول ايش اختُبر وايش لا.",
+          "مش موجود في Lite: موسيقى، مؤثرات صوتية، صور ومقاطع، مشاهد ثلاثية الأبعاد، أو تدقيق للمعلومات. راجع النص قبل النشر.",
+        ],
+        linksTitle: "الملفات والروابط",
+        footnotes: [
+          {
+            title: "الملفات على GitHub",
+            text: "المستودع كامل برخصة MIT. من الكمبيوتر: اضغط الزر الأخضر Code ثم Download ZIP، وفكّ الضغط، وسمِّ المجلد AI Video Editor.",
+            link: { label: "افتح GitHub", url: REEL_MAKER_REPO },
+          },
+          {
+            title: "الدليل المصوّر (PDF)",
+            text: "سبع صفحات بالعربي تمشي معك من التنزيل إلى أول فيديو. ابدأ منه.",
+            link: { label: "نزّل الدليل", url: `${REEL_MAKER_REPO}/raw/main/docs/guide.pdf` },
+          },
+          {
+            title: "تنزيل ZIP مباشر",
+            text: "نفس ملفات المستودع في ملف واحد، بدون ما تفتح GitHub.",
+            link: { label: "نزّل ZIP", url: `${REEL_MAKER_REPO}/archive/refs/heads/main.zip` },
+          },
+          {
+            title: "تقرير الاختبار",
+            text: "ايش اختُبر (Windows 11، تصدير MP4 حقيقي، تعليق صوتي حقيقي) وايش ما اختُبر (macOS وصوت ElevenLabs).",
+            link: { label: "اقرأ التقرير", url: `${REEL_MAKER_REPO}/blob/main/docs/TEST-REPORT.md` },
+          },
+          {
+            title: "تطبيق Claude للكمبيوتر",
+            text: "Claude Code يشتغل من تبويب Code في تطبيق الكمبيوتر.",
+            link: { label: "تنزيل Claude", url: "https://claude.com/download" },
+          },
+          {
+            title: "Node.js",
+            text: "نزّل نسخة LTS وثبّتها قبل الخطوة الرابعة (فحص الجهاز).",
+            link: { label: "موقع Node.js", url: "https://nodejs.org" },
+          },
+        ],
+      },
+      en: {
+        title: "Reel Maker Lite: Your First Animated Reel with Claude Code",
+        description:
+          "A free, simplified version of the same six-step workflow shown in the reel: a ready folder you open in Claude Code, one line with your reel's topic, and a vertical MP4 with animated text.",
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of the GAOBA AI reel about making an animated reel with Claude Code in six steps",
+        ogTagline: "A free, simplified version of the six steps",
+        ogChips: ["Free · MIT", "Claude Code", "6 steps"],
+        intro: [
+          "GAOBA AI Reel Maker Lite is a free, simplified version of the same six-step workflow shown in the reel. It is not the full system used to make GAOBA AI's reels. It is open source under the MIT license on GitHub.",
+          "After a one-time setup, you type your reel's topic in one line, and Claude writes the script, builds the scenes, checks a picture of each one and exports a 1080×1920 video to the out folder. If something is off, you say so in plain words and it changes it.",
+        ],
+        note: "It runs on a computer (Windows or Mac), not on a phone. If you are on your phone, open this page later on your computer at the short link: gaoba.vercel.app/r/reel-maker",
+        requirements: [
+          "A Windows or Mac computer. This version was tested on Windows 11 only.",
+          "The Claude desktop app on a plan that includes Claude Code: not on the free plan; Pro or higher according to the pricing page at the time of writing.",
+          "Node.js LTS, which you install once (free).",
+          "Internet access and 2 GB of free space.",
+        ],
+        benefits: [
+          "The same six steps: the desktop app, the folder, a Local session, a setup check, one line with the topic, then changes in plain words.",
+          "Six ready scene types: opening hook, point, steps, number, comparison and a closing call to action.",
+          "Voice is optional: your own phone recording (tested) or your own ElevenLabs account (untested).",
+          "An illustrated guide in Arabic, a ready example MP4 and a test report that says what was and was not tested.",
+          "Not in Lite: music, sound effects, photos or footage, 3D scenes, or fact-checking. Review the script before you post.",
+        ],
+        linksTitle: "Files and links",
+        footnotes: [
+          {
+            title: "The files on GitHub",
+            text: "The full repository, MIT licensed. On a computer: click the green Code button, then Download ZIP, unzip it and name the folder AI Video Editor.",
+            link: { label: "Open GitHub", url: REEL_MAKER_REPO },
+          },
+          {
+            title: "Illustrated guide (PDF, Arabic)",
+            text: "Seven pages that take you from the download to your first video. Start here.",
+            link: { label: "Download the guide", url: `${REEL_MAKER_REPO}/raw/main/docs/guide.pdf` },
+          },
+          {
+            title: "Direct ZIP download",
+            text: "The same files in one archive, without opening GitHub.",
+            link: { label: "Download ZIP", url: `${REEL_MAKER_REPO}/archive/refs/heads/main.zip` },
+          },
+          {
+            title: "Test report",
+            text: "What was tested (Windows 11, a real MP4 export, a real narration) and what was not (macOS, the ElevenLabs voice).",
+            link: { label: "Read the report", url: `${REEL_MAKER_REPO}/blob/main/docs/TEST-REPORT.md` },
+          },
+          {
+            title: "Claude desktop app",
+            text: "Claude Code runs from the Code tab of the desktop app.",
+            link: { label: "Download Claude", url: "https://claude.com/download" },
+          },
+          {
+            title: "Node.js",
+            text: "Install the LTS version before step four (the setup check).",
+            link: { label: "Node.js website", url: "https://nodejs.org" },
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "claude-connectors",
     category: "guide",

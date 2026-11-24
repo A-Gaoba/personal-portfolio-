@@ -79,6 +79,20 @@ export default function ReelResourceDetails({ resource, locale }: { resource: Re
             </p>
           )}
 
+          {text.requirements && (
+            <section aria-labelledby="reel-req-title" className="mt-14">
+              <h2 id="reel-req-title" className="title mb-6">{s.requirementsTitle}</h2>
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {text.requirements.map((item) => (
+                  <li key={item} className="card-paper flex items-start gap-3 p-5">
+                    <span aria-hidden="true" className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-fg" />
+                    <span className="leading-relaxed text-fg-2">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {text.benefits && (
             <section aria-labelledby="reel-topics-title" className="mt-14">
               <h2 id="reel-topics-title" className="title mb-6">{s.benefitsTitle}</h2>
@@ -95,7 +109,7 @@ export default function ReelResourceDetails({ resource, locale }: { resource: Re
 
           {links.length > 0 && (
             <section aria-labelledby="reel-links-title" className="mt-14">
-              <h2 id="reel-links-title" className="title mb-6">{s.referencesTitle}</h2>
+              <h2 id="reel-links-title" className="title mb-6">{text.linksTitle ?? s.referencesTitle}</h2>
               <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {links.map((item) => (
                   <li key={item.title} className="card-paper flex flex-col items-start p-5 sm:p-6">
