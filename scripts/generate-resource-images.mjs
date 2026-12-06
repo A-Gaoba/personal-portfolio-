@@ -27,8 +27,8 @@ if (!CHROME) throw new Error("Chrome not found; set CHROME_PATH")
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 const labels = {
-  en: { dir: "ltr", kicker: "GAOBA AI · RESOURCES", type: { guide: "Guide", template: "Template", tool: "Tool", checklist: "Checklist", reel: "Reel" }, reelMedia: "Reel · Arabic", source: (s) => `Original project by ${s.author}${s.license ? ` · ${s.license} license` : ""}`, own: "By GAOBA AI · @a_gaoba.ai", pages: (n) => `PDF · ${n} pages` },
-  ar: { dir: "rtl", kicker: "GAOBA AI · الموارد", type: { guide: "دليل", template: "قالب", tool: "أداة", checklist: "قائمة تحقق", reel: "ريل" }, reelMedia: "ريل · العربية", source: (s) => `المشروع الأصلي: ${s.author}${s.license ? ` · رخصة ${s.license}` : ""}`, own: "من إعداد GAOBA AI · @a_gaoba.ai", pages: (n) => `${n} صفحات · PDF` },
+  en: { dir: "ltr", kicker: "GAOBA AI · RESOURCES", type: { guide: "Guide", template: "Template", tool: "Tool", checklist: "Checklist", reel: "Reel" }, reelMedia: "Reel · Arabic", source: (s) => `Original project by ${s.author}${s.license ? ` · ${s.license} license` : ""}`, own: "By GAOBA AI · @a_gaoba", pages: (n) => `PDF · ${n} pages` },
+  ar: { dir: "rtl", kicker: "GAOBA AI · الموارد", type: { guide: "دليل", template: "قالب", tool: "أداة", checklist: "قائمة تحقق", reel: "ريل" }, reelMedia: "ريل · العربية", source: (s) => `المشروع الأصلي: ${s.author}${s.license ? ` · رخصة ${s.license}` : ""}`, own: "من إعداد GAOBA AI · @a_gaoba", pages: (n) => `${n} صفحات · PDF` },
 }
 
 const html = (r, locale) => {

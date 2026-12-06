@@ -101,6 +101,94 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «Agent» gift of the reel agent-vs-model-v2 (REELS/agent-vs-model-v2 in the reels repo). The PDF is that reel's
+    // gift/agent-vs-model-gaoba.pdf, built from gift/guide.html (3 pages). Every claim below comes from the PDF, whose
+    // sources are Anthropic's docs and an open model's files on Hugging Face; the English text is a translation.
+    slug: "agent-vs-model",
+    category: "guide",
+    published: "2026-12-06",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/agent-vs-model/og-ar.png",
+      en: "/resources/agent-vs-model/og-en.png",
+    },
+    file: {
+      path: "/resources/agent-vs-model/resource_guide.pdf",
+      downloadName: "ai-model-vs-agent-guide-ar.pdf",
+      type: "application/pdf",
+      pages: 3,
+      bytes: 922004,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "agent", locale: "ar" },
+    text: {
+      ar: {
+        title: "النموذج والـ Agent: الفرق في 3 صفحات",
+        description:
+          "ليش Claude Opus وClaude Code مش نفس الشي: ايش يقدر النموذج وايش ما يقدر، وكيف الـ Agent يحوّل كلامه لأفعال على جهازك، مع مثال tool call وقاعدة أمان.",
+        ogTagline: "العقل والجسم: منتجين منفصلين",
+        ogChips: ["3 صفحات", "Claude Code", "tool call"],
+        intro: [
+          "النموذج (Claude Opus، GPT، Gemini) ملفات weights: نص يدخل ونص يطلع. ما يفتح متصفح، ولا يشغّل أوامر، ولا يتذكر محادثتك اللي قبل.",
+          "الـ Agent برنامج حوالين النموذج معه أدوات: يرسل له المهمة وقائمة الأدوات، النموذج يكتب tool call، والـ Agent ينفّذه ويرجّع النتيجة، لين تخلص المهمة.",
+        ],
+        contents: [
+          { label: "النموذج", text: "ايش هو، كيف يشتغل بالـ tokens والـ weights، وايش اللي ما يقدر يسويه لحاله." },
+          { label: "دورة الـ Agent", text: "ست خطوات من «صلّح الخطأ» لين يتصلّح، مع شكل الـ tool call والنتيجة (مثال)." },
+          { label: "العقل والجسم", text: "جدول يقارن Claude Opus بـ Claude Code: من يفكّر، ومن يلمس ملفاتك." },
+          { label: "متى تحتاج Agent", text: "سؤالين يحددوا اختيارك، وقاعدة أمان قبل ما تعطيه جهازك." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف دليل «النموذج والـ Agent» من GAOBA AI",
+        requirements: ["ما تحتاج شي: الدليل للقراءة، ويفيدك أكثر لو تستخدم Claude Code أو أي Agent برمجة."],
+        footnotes: [
+          {
+            title: "النموذج ما ينفّذ الأدوات",
+            text: "توثيق Anthropic: كيف يشتغل استخدام الأدوات، ومن اللي ينفّذها.",
+            link: { label: "افتح التوثيق", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" },
+          },
+          {
+            title: "Claude Code",
+            text: "يقرأ الكود ويعدّل الملفات ويشغّل الأوامر.",
+            link: { label: "افتح التوثيق", url: "https://code.claude.com/docs/en/overview" },
+          },
+        ],
+      },
+      en: {
+        title: "The model and the agent: the difference in 3 pages",
+        description:
+          "Why Claude Opus and Claude Code are not the same thing: what the model can and cannot do, and how an agent turns its words into actions on your computer, with a tool call example and a safety rule.",
+        ogTagline: "The brain and the body: two separate products",
+        ogChips: ["3 pages", "Claude Code", "tool call"],
+        intro: [
+          "A model (Claude Opus, GPT, Gemini) is weight files: text in, text out. It cannot open a browser, run commands or remember your previous conversation.",
+          "An agent is a program around the model with tools: it sends the task and the tool list, the model writes a tool call, and the agent runs it and returns the result, until the task is done.",
+        ],
+        contents: [
+          { label: "The model", text: "What it is, how it works with tokens and weights, and what it cannot do on its own." },
+          { label: "The agent loop", text: "Six steps from «fix this bug» to fixed, with the shape of a tool call and its result (example)." },
+          { label: "Brain and body", text: "A table comparing Claude Opus and Claude Code: who thinks, and who touches your files." },
+          { label: "When you need an agent", text: "Two questions that decide it, and a safety rule before you give it your computer." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's guide «The model and the agent»",
+        requirements: ["Nothing: the guide is for reading, and helps most if you use Claude Code or another coding agent."],
+        footnotes: [
+          {
+            title: "The model does not run tools",
+            text: "Anthropic's docs: how tool use works, and who executes the tools.",
+            link: { label: "Open the docs", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" },
+          },
+          {
+            title: "Claude Code",
+            text: "Reads your code, edits files and runs commands.",
+            link: { label: "Open the docs", url: "https://code.claude.com/docs/en/overview" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «SKILL» gift of the reel ai-reels-6-steps (D:/GAOBA-Content-Studio/content/reels/ai-reels-6-steps).
     // Every claim below comes from the repository's README.md and docs/TEST-REPORT.md (read 2026-11-24);
     // thumbnail.png is that reel's GAOBA_REEL/thumbnail/thumbnail.png. The DM's «التفاصيل» button opens this page.
@@ -248,7 +336,7 @@ export const resources: Resource[] = [
       en: "/resources/claude-connectors/og-en.png",
     },
     thumbnail: "/resources/claude-connectors/thumbnail.png",
-    preparedBy: "GAOBA AI (@a_gaoba.ai)",
+    preparedBy: "GAOBA AI (@a_gaoba)",
     text: {
       ar: {
         title: "موصّلات Claude: خمس أدوات تنهي النسخ واللصق",
@@ -381,7 +469,7 @@ export const resources: Resource[] = [
       pages: 4,
       bytes: 184540,
     },
-    preparedBy: "GAOBA AI (@a_gaoba.ai)",
+    preparedBy: "GAOBA AI (@a_gaoba)",
     shortLink: { code: "study-prompts", locale: "ar" },
     text: {
       ar: {
@@ -631,7 +719,7 @@ export const resources: Resource[] = [
       pages: 3,
       bytes: 213336,
     },
-    preparedBy: "GAOBA AI (@a_gaoba.ai)",
+    preparedBy: "GAOBA AI (@a_gaoba)",
     shortLink: { code: "local-models", locale: "ar" },
     text: {
       ar: {
@@ -896,7 +984,7 @@ export const resources: Resource[] = [
       pages: 4,
       bytes: 747709,
     },
-    preparedBy: "GAOBA AI (@a_gaoba.ai)",
+    preparedBy: "GAOBA AI (@a_gaoba)",
     shortLink: { code: "agent-rules", locale: "ar" },
     text: {
       ar: {
@@ -1176,7 +1264,7 @@ export const resources: Resource[] = [
       },
     ],
     source: { name: "instagram-agent-skill", author: "Jake Schincariol", url: SKILLS_REPO, license: "MIT" },
-    preparedBy: "GAOBA AI (@a_gaoba.ai)",
+    preparedBy: "GAOBA AI (@a_gaoba)",
     shortLink: { code: "instagram-agent", locale: "ar" },
     text: {
       ar: {
