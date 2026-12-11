@@ -101,6 +101,105 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «app» gift of the reel app-stages (REELS/app-stages in the reels repo). The PDF is that reel's
+    // gift/app-stages-gaoba.pdf (v2, 4 pages), built from gift/prompt.md + checklist.md by gift/make-html.py: a Claude Code prompt
+    // for the eight stages from idea to publishing. Every price and store rule is in gift/references.md with its official
+    // page (checked 2026-12-11); the English text is a translation.
+    slug: "app-stages",
+    category: "guide",
+    published: "2026-12-11",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/app-stages/og-ar.png",
+      en: "/resources/app-stages/og-en.png",
+    },
+    file: {
+      path: "/resources/app-stages/resource_guide.pdf",
+      downloadName: "idea-to-publish-prompt-ar.pdf",
+      type: "application/pdf",
+      pages: 4,
+      bytes: 1696103,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "app", locale: "ar" },
+    text: {
+      ar: {
+        title: "البرومبت الكامل: من الفكرة للنشر",
+        description:
+          "برومبت جاهز لـ Claude Code يمشيك في الثمان المراحل: الفكرة، التخطيط، البرمجة، الحماية، الاختبار، تجهيز المتجر، التكاليف، والنشر. لتطبيق جوال أو موقع.",
+        ogTagline: "البرمجة مرحلة وحدة من ثمان",
+        ogChips: ["8 مراحل", "Claude Code", "PDF"],
+        intro: [
+          "Claude Code يبرمج لك التطبيق أو الموقع بسرعة، بس البرمجة مرحلة وحدة من ثمان. البرومبت ذا يخليه يمشي معك مرحلة مرحلة، ويوقف ويسألك قبل كل مرحلة.",
+          "يشرح لك كل قرار، وما يقول «خلصت» إلا مع دليل، ويستأذنك قبل أي صرف أو حذف أو نشر. وفيه مراجعة أمان، واختبار، ونسخة احتياطية مجرّبة، وجدول التكاليف الرسمية من صفحات Apple وGoogle.",
+        ],
+        contents: [
+          { label: "كيف تستخدمه", text: "خمس خطوات، والثمان المراحل وإيش يطلع من كل وحدة، وإيش ما يقدر يسويه Claude Code." },
+          { label: "البرومبت", text: "عشر قواعد ثابتة وثمان مراحل بالترتيب، مع ملفات PLAN.md وCLAUDE.md وPROGRESS.md للذاكرة بين الجلسات." },
+          { label: "التكاليف", text: "Apple 99 دولار كل سنة، وGoogle Play 25 دولار مرة وحدة، وتكاليف الموقع والصيانة." },
+          { label: "قبل النشر", text: "قائمة في ست أقسام: الأمان، الجودة، النسخ الاحتياطية والرجوع، التكاليف، المتجر، وما بعد النشر." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «البرومبت الكامل: من الفكرة للنشر» من GAOBA AI",
+        requirements: ["Claude Code أو أي Agent برمجة، وفكرتك في سطرين."],
+        footnotes: [
+          {
+            title: "سعر Apple Developer Program",
+            text: "99 USD لكل سنة عضوية.",
+            link: { label: "افتح الصفحة", url: "https://developer.apple.com/programs/whats-included/" },
+          },
+          {
+            title: "سعر Google Play Console",
+            text: "25 USD تندفع مرة وحدة.",
+            link: { label: "افتح الصفحة", url: "https://support.google.com/googleplay/android-developer/answer/6112435" },
+          },
+          {
+            title: "شرط الاختبار في Google Play",
+            text: "الحسابات الشخصية اللي انفتحت بعد 13 نوفمبر 2023: اختبار مغلق مع 12 مختبِر لمدة 14 يوم.",
+            link: { label: "افتح الصفحة", url: "https://support.google.com/googleplay/android-developer/answer/14151465" },
+          },
+        ],
+      },
+      en: {
+        title: "The full prompt: from idea to publishing",
+        description:
+          "A ready Claude Code prompt that walks you through the eight stages: idea, planning, programming, security, testing, store preparation, costs and publishing. For a mobile app or a website.",
+        ogTagline: "Programming is one stage of eight",
+        ogChips: ["8 stages", "Claude Code", "PDF"],
+        intro: [
+          "Claude Code builds your app or site fast, but programming is one stage of eight. This prompt makes it walk with you stage by stage, and stop to ask you before each one.",
+          "It explains every decision, never says «done» without proof, and asks before spending, deleting or publishing. It adds a security review, testing, a tested backup, and a table of the official costs from Apple's and Google's own pages.",
+        ],
+        contents: [
+          { label: "How to use it", text: "Five steps, the eight stages and what each one produces, and what Claude Code can't do." },
+          { label: "The prompt", text: "Ten standing rules and eight stages in order, with PLAN.md, CLAUDE.md and PROGRESS.md as memory between sessions." },
+          { label: "Costs", text: "Apple $99 a year, Google Play $25 once, and the running costs of a website and its maintenance." },
+          { label: "Before publishing", text: "A checklist in six parts: security, quality, backups and rollback, costs, the store, and after launch." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «The full prompt: from idea to publishing»",
+        requirements: ["Claude Code or another coding agent, and your idea in two lines."],
+        footnotes: [
+          {
+            title: "Apple Developer Program fee",
+            text: "99 USD per membership year.",
+            link: { label: "Open the page", url: "https://developer.apple.com/programs/whats-included/" },
+          },
+          {
+            title: "Google Play Console fee",
+            text: "A one-time US$25 registration fee.",
+            link: { label: "Open the page", url: "https://support.google.com/googleplay/android-developer/answer/6112435" },
+          },
+          {
+            title: "Google Play testing requirement",
+            text: "Personal accounts created after November 13, 2023: a closed test with 12 testers for 14 days.",
+            link: { label: "Open the page", url: "https://support.google.com/googleplay/android-developer/answer/14151465" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «Agent» gift of the reel agent-vs-model-v2 (REELS/agent-vs-model-v2 in the reels repo). The PDF is that reel's
     // gift/agent-vs-model-gaoba.pdf, built from gift/guide.html (3 pages). Every claim below comes from the PDF, whose
     // sources are Anthropic's docs and an open model's files on Hugging Face; the English text is a translation.
