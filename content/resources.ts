@@ -101,6 +101,84 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «31» gift of the reel app-speed-31 (REELS/app-speed-31 in the reels repo). The PDF is that reel's
+    // gift/app-speed-31-gaoba.pdf, built from gift/tips.mjs by gift/build.mjs: the 31 speed tips of the reel, each with
+    // what / why / how and its official source page (checked 2026-12-14); the English text is a translation.
+    slug: "app-speed-31",
+    category: "guide",
+    published: "2026-12-14",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/app-speed-31/og-ar.png",
+      en: "/resources/app-speed-31/og-en.png",
+    },
+    file: {
+      path: "/resources/app-speed-31/resource_guide.pdf",
+      downloadName: "31-app-speed-tips-ar.pdf",
+      type: "application/pdf",
+      pages: 7,
+      bytes: 638591,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "31", locale: "ar" },
+    text: {
+      ar: {
+        title: "31 حركة تخلي تطبيقك سريع",
+        description:
+          "الواحد وثلاثين حركة من الفيديو بالتفصيل: إيش هي، ليش تفرق، وكيف تطبقها، مع المصدر الرسمي لكل وحدة. الشاشة، التحميل، الطلبات، قاعدة البيانات والسيرفر، والقياس.",
+        ogTagline: "كل ثانية تحميل تخسرك ناس",
+        ogChips: ["31 حركة", "مع المصادر", "PDF"],
+        intro: [
+          "BBC لقت إنها تخسر 10% زيادة من المستخدمين مع كل ثانية زيادة في التحميل. الملف ذا يجمع لك 31 حركة تخلي تطبيقك أو موقعك أسرع، مقسّمة على خمس أقسام.",
+          "كل حركة فيها: إيش هي، ليش تفرق، وكيف تطبقها بأدوات حقيقية، ورابط المصدر الرسمي (web.dev، MDN، React، PostgreSQL وغيرها). ابدأ بالقياس، وبعدين اختار اللي يحل مشكلتك.",
+        ],
+        contents: [
+          { label: "الشاشة", text: "Skeleton، صيغ الصور، Lazy Load، القوائم الطويلة، Re-render، Optimistic UI، Streaming، Debounce." },
+          { label: "التحميل", text: "Code Splitting، المكتبات الزايدة، السكريبتات الخارجية، الخطوط، SSR، CDN، الضغط، Cache المتصفح." },
+          { label: "الطلبات وقاعدة البيانات", text: "Dedupe، Pagination، Parallel، Timeout، Queue، N+1، Index، SELECT، Connection Pool، Redis، Region، Load Balancer." },
+          { label: "القياس", text: "OpenTelemetry، التجربة على جوال ضعيف، وقياس المستخدمين الحقيقيين." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «31 حركة تخلي تطبيقك سريع» من GAOBA AI",
+        requirements: ["تطبيق أو موقع شغّال تبغى تسرّعه."],
+        footnotes: [
+          {
+            title: "رقم BBC",
+            text: "BBC خسرت 10% زيادة من المستخدمين مع كل ثانية زيادة في التحميل.",
+            link: { label: "افتح الصفحة", url: "https://web.dev/learn/performance/why-speed-matters" },
+          },
+        ],
+      },
+      en: {
+        title: "31 moves that make your app fast",
+        description:
+          "The 31 moves from the video in detail: what each one is, why it matters, and how to apply it, with the official source for each. Screen, loading, requests, database and server, and measuring.",
+        ogTagline: "Every second of loading loses people",
+        ogChips: ["31 moves", "With sources", "PDF"],
+        intro: [
+          "The BBC found it lost an additional 10% of users for every additional second its site took to load. This file gathers 31 moves that make your app or site faster, in five parts.",
+          "Each move has what it is, why it matters, how to apply it with real tools, and a link to its official source (web.dev, MDN, React, PostgreSQL and more). Start by measuring, then pick what fixes your problem.",
+        ],
+        contents: [
+          { label: "Screen", text: "Skeleton, image formats, lazy loading, long lists, re-renders, optimistic UI, streaming, debounce." },
+          { label: "Loading", text: "Code splitting, unused libraries, third-party scripts, fonts, SSR, CDN, compression, browser cache." },
+          { label: "Requests and database", text: "Dedupe, pagination, parallel requests, timeouts, queues, N+1, indexes, SELECT, connection pooling, Redis, region, load balancing." },
+          { label: "Measuring", text: "OpenTelemetry, testing on a slow phone, and measuring real users." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «31 moves that make your app fast»",
+        requirements: ["A working app or site you want to speed up."],
+        footnotes: [
+          {
+            title: "The BBC figure",
+            text: "The BBC lost an additional 10% of users for every additional second its site took to load.",
+            link: { label: "Open the page", url: "https://web.dev/learn/performance/why-speed-matters" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «app» gift of the reel app-stages (REELS/app-stages in the reels repo). The PDF is that reel's
     // gift/app-stages-gaoba.pdf (v2, 4 pages), built from gift/prompt.md + checklist.md by gift/make-html.py: a Claude Code prompt
     // for the eight stages from idea to publishing. Every price and store rule is in gift/references.md with its official
