@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>الكلب المختفي</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+}
+
+.screen {
+    position: relative;
+    width: min(100vw, 56.25dvh);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: #111;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    user-select: none;
+    -webkit-user-select: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+    <canvas id="canvas" width="150" height="267"></canvas>
+</div>
+
+<script>
+
+// ====================================
+// إعدادات الخدعة
+// ====================================
+
+const DOG_SIZE = 0.35;
+const RUN_SPEED = 8;
+const NOISE_SPEED = 32;
+const FPS = 30;
+
+const canvas = document.getElementById("canvas");
+
+const ctx = canvas.getContext("2d", {
+    alpha: false
+});
+
+ctx.imageSmoothingEnabled = false;
+
+// تقليل الدقة من 600 إلى 150
+// يجعل النقاط أكبر 4 مرات عند نفس عرض العرض
+const W = canvas.width;
+const H = canvas.height;
+const SIZE = W * H;
+
+// لوحة مخفية لرسم قناع الكلب
+const mask = document.createElement("canvas");
+
+mask.width = W;
+mask.height = H;
+
+const m = mask.getContext("2d", {
+    willReadFrequently: true
+});
+
+// بيانات الصورة
+const frame = ctx.createImageData(W, H);
+const pixels = new Uint32Array(frame.data.buffer);
+
+// تشويش الخلفية والكلب
+const background = new Uint32Array(SIZE);
+const dogNoise = new Uint32Array(SIZE);
+
+const BLACK = 0xff151515;
+const WHITE = 0xffededed;
+
+for (let i = 0; i < SIZE; i++) {
+
+    background[i] =
+        Math.random() < 0.5 ? BLACK : WHITE;
+
+    dogNoise[i] =
+        Math.random() < 0.5 ? BLACK : WHITE;
+}
+
+let playing = true;
+let time = 0;
+let lastTime = performance.now();
+
+const PI = Math.PI;
+
+// ====================================
+// أدوات الرسم
+// ====================================
+
+function ellipse(x, y, rx, ry, rotation = 0) {
+
+    m.beginPath();
+
+    m.ellipse(
+        x, y,
+        rx, ry,
+        rotation,
+        0,
+        PI * 2
+    );
+
+    m.fill();
+}
+
+function limb(x1, y1, x2, y2, width) {
+
+    m.lineWidth = width;
+    m.lineCap = "round";
+    m.lineJoin = "round";
+
+    m.beginPath();
+    m.moveTo(x1, y1);
+    m.lineTo(x2, y2);
+    m.stroke();
+}
+
+// ====================================
+// الأرجل الأمامية
+// ====================================
+
+function frontLeg(phase, offset) {
+
+    const swing = Math.sin(phase);
+
+    const lift = Math.max(
+        0,
+        Math.cos(phase)
+    );
+
+    const shoulderX = 63 + offset;
+    const shoulderY = 5;
+
+    const elbowX =
+        shoulderX + swing * 30 - 12;
+
+    const elbowY =
+        45 - lift * 14;
+
+    const wristX =
+        shoulderX + swing * 69;
+
+    const wristY =
+        98 - lift * 48
+        - Math.abs(swing) * 10;
+
+    const pawX = wristX + 10;
+    const pawY = wristY + 8;
+
+    limb(
+        shoulderX, shoulderY,
+        elbowX, elbowY,
+        25
+    );
+
+    limb(
+        elbowX, elbowY,
+        wristX, wristY,
+        16
+    );
+
+    limb(
+        wristX, wristY,
+        pawX, pawY,
+        13
+    );
+
+    ellipse(
+        pawX + 5,
+        pawY,
+        15,
+        8,
+        swing * 0.2
+    );
+}
+
+// ====================================
+// الأرجل الخلفية
+// ====================================
+
+function backLeg(phase, offset) {
+
+    const swing = Math.sin(phase);
+
+    const lift = Math.max(
+        0,
+        Math.cos(phase)
+    );
+
+    const hipX = -73 + offset;
+    const hipY = 0;
+
+    const kneeX =
+        hipX + 19 + swing * 32;
+
+    const kneeY =
+        38 - lift * 10;
+
+    const ankleX =
+        hipX - 16 + swing * 50;
+
+    const ankleY =
+        73 - lift * 33;
+
+    const pawX =
+        hipX + swing * 76;
+
+    const pawY =
+        105 - lift * 49
+        - Math.abs(swing) * 9;
+
+    ellipse(
+        hipX,
+        hipY + 8,
+        31,
+        38,
+        -0.2
+    );
+
+    limb(
+        hipX, hipY,
+        kneeX, kneeY,
+        32
+    );
+
+    limb(
+        kneeX, kneeY,
+        ankleX, ankleY,
+        19
+    );
+
+    limb(
+        ankleX, ankleY,
+        pawX, pawY,
+        15
+    );
+
+    ellipse(
+        pawX + 7,
+        pawY,
+        15,
+        8,
+        swing * 0.2
+    );
+}
+
+// ====================================
+// رسم الكلب في المنتصف
+// ====================================
+
+function drawDog(t) {
+
+    m.clearRect(0, 0, W, H);
+
+    const phase = t * RUN_SPEED;
+
+    const bounce =
+        Math.sin(phase * 2) * 6;
+
+    const stretch =
+        Math.sin(phase) * 0.018;
+
+    m.save();
+
+    // تثبيت الكلب في منتصف الشاشة
+    m.translate(
+        W / 2,
+        H / 2
+    );
+
+    m.scale(
+        DOG_SIZE * (1 + stretch),
+        DOG_SIZE
+    );
+
+    m.translate(0, bounce - 8);
+
+    m.fillStyle = "#fff";
+    m.strokeStyle = "#fff";
+
+    m.lineCap = "round";
+    m.lineJoin = "round";
+
+    // الذيل
+    const tail =
+        Math.sin(phase) * 15;
+
+    m.lineWidth = 21;
+
+    m.beginPath();
+
+    m.moveTo(-88, -12);
+
+    m.bezierCurveTo(
+        -125, -16,
+        -145, -44 + tail,
+        -163, -58 + tail
+    );
+
+    m.stroke();
+
+    m.lineWidth = 13;
+
+    m.beginPath();
+
+    m.moveTo(-161, -56 + tail);
+
+    m.quadraticCurveTo(
+        -180, -68 + tail,
+        -185, -81 + tail
+    );
+
+    m.stroke();
+
+    // الأرجل البعيدة
+    frontLeg(phase + PI, -9);
+    backLeg(phase + 0.55, -8);
+
+    // الجسم
+    m.beginPath();
+
+    m.moveTo(-103, -8);
+
+    m.bezierCurveTo(
+        -102, -43,
+        -66, -47,
+        -28, -40
+    );
+
+    m.bezierCurveTo(
+        7, -36,
+        43, -51,
+        75, -37
+    );
+
+    m.bezierCurveTo(
+        111, -19,
+        100, 29,
+        71, 38
+    );
+
+    m.bezierCurveTo(
+        38, 48,
+        11, 17,
+        -25, 19
+    );
+
+    m.bezierCurveTo(
+        -52, 22,
+        -67, 42,
+        -90, 29
+    );
+
+    m.bezierCurveTo(
+        -104, 20,
+        -111, 5,
+        -103, -8
+    );
+
+    m.closePath();
+    m.fill();
+
+    // الصدر
+    ellipse(
+        65, -2,
+        35, 44,
+        -0.2
+    );
+
+    // الأرجل القريبة
+    frontLeg(phase, 5);
+    backLeg(phase + PI + 0.55, 5);
+
+    // الرقبة
+    m.beginPath();
+
+    m.moveTo(43, -34);
+
+    m.quadraticCurveTo(
+        81, -54,
+        94, -79
+    );
+
+    m.lineTo(126, -43);
+
+    m.quadraticCurveTo(
+        104, -27,
+        91, 10
+    );
+
+    m.lineTo(63, 17);
+
+    m.closePath();
+    m.fill();
+
+    // الرأس
+    m.save();
+
+    m.translate(
+        117,
+        -65 + Math.sin(phase * 2 + 0.4) * 3
+    );
+
+    m.rotate(
+        Math.sin(phase) * 0.045
+    );
+
+    ellipse(
+        0, 0,
+        35, 31,
+        0.15
+    );
+
+    // الخطم
+    m.beginPath();
+
+    m.moveTo(13, -15);
+    m.lineTo(50, -7);
+
+    m.quadraticCurveTo(
+        64, -4,
+        58, 9
+    );
+
+    m.lineTo(45, 18);
+    m.lineTo(13, 20);
+
+    m.closePath();
+    m.fill();
+
+    // الأنف
+    ellipse(56, 0, 9, 9);
+
+    // الفك
+    limb(8, 18, 40, 25, 12);
+    limb(40, 25, 51, 19, 10);
+
+    // الأذن المتحركة
+    const ear =
+        Math.sin(phase + 0.8) * 10;
+
+    m.beginPath();
+
+    m.moveTo(-12, -18);
+
+    m.quadraticCurveTo(
+        -43, -34 + ear,
+        -62, -20 + ear
+    );
+
+    m.quadraticCurveTo(
+        -51, 3 + ear,
+        -28, 11
+    );
+
+    m.quadraticCurveTo(
+        -14, 9,
+        -12, -18
+    );
+
+    m.closePath();
+    m.fill();
+
+    m.restore();
+    m.restore();
+}
+
+// ====================================
+// تنفيذ الخدعة البصرية
+// ====================================
+
+function render() {
+
+    drawDog(time);
+
+    const silhouette =
+        m.getImageData(0, 0, W, H).data;
+
+    // تحريك نقاط الكلب فقط
+    const shift =
+        Math.floor(time * NOISE_SPEED) % W;
+
+    for (let y = 0; y < H; y++) {
+
+        const row = y * W;
+
+        for (let x = 0; x < W; x++) {
+
+            const i = row + x;
+
+            const inside =
+                silhouette[i * 4 + 3] > 127;
+
+            if (inside) {
+
+                const sourceX =
+                    (x - shift + W) % W;
+
+                pixels[i] =
+                    dogNoise[row + sourceX];
+
+            } else {
+
+                pixels[i] =
+                    background[i];
+
+            }
+        }
+    }
+
+    ctx.putImageData(frame, 0, 0);
+}
+
+// ====================================
+// تشغيل الحركة
+// ====================================
+
+function animate(now) {
+
+    const elapsed = now - lastTime;
+    const interval = 1000 / FPS;
+
+    if (playing && elapsed >= interval) {
+
+        const steps = Math.floor(elapsed / interval);
+
+        time += Math.min(steps, 3) / FPS;
+
+        lastTime += steps * interval;
+
+        render();
+    }
+
+    requestAnimationFrame(animate);
+}
+
+// ====================================
+// لمس الشاشة للتشغيل والإيقاف
+// ====================================
+
+function togglePlay() {
+
+    playing = !playing;
+
+    lastTime = performance.now();
+
+    // لا نغيّر أي بكسل عند الإيقاف
+    // تبقى الصورة الحالية نفسها تمامًا
+}
+
+document.getElementById("screen")
+    .addEventListener("click", togglePlay);
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.code === "Space" && !event.repeat) {
+
+        event.preventDefault();
+        togglePlay();
+
+    }
+});
+
+// بدء التشغيل تلقائيًا
+render();
+requestAnimationFrame(animate);
+
+</script>
+
+</body>
+</html>

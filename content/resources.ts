@@ -101,6 +101,124 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «كود» gift of the reel dog-illusion (REELS/dog-illusion in the reels repo). The PDF is that reel's
+    // gift/dog-illusion-gaoba.pdf, built by gift/build.mjs: how to run the page, the prompt we sent, how the illusion works
+    // (our measurement on 720 frames), what to change, the sources, and the full code. illusion.html is the page exactly as
+    // gpt-6.3-astra wrote it (OpenAI API, 2026-12-16); the zip holds it with a README. The English text is a translation.
+    slug: "dog-illusion",
+    category: "tool",
+    published: "2026-12-16",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/dog-illusion/og-ar.png",
+      en: "/resources/dog-illusion/og-en.png",
+    },
+    file: {
+      path: "/resources/dog-illusion/resource_guide.pdf",
+      downloadName: "dog-illusion-code-ar.pdf",
+      type: "application/pdf",
+      pages: 7,
+      bytes: 736047,
+    },
+    extras: [
+      {
+        path: "/resources/dog-illusion/dog-illusion-code.zip",
+        downloadName: "dog-illusion-code.zip",
+        type: "application/zip",
+        bytes: 3848,
+        files: ["illusion.html", "README.txt"],
+        text: {
+          ar: {
+            title: "ملف الكود (illusion.html)",
+            description: "الصفحة كما كتبها GPT-6.3 Astra بدون تعديل. افتحها في أي متصفح، واضغط على الشاشة عشان توقّف وتكمّل.",
+          },
+          en: {
+            title: "The code file (illusion.html)",
+            description: "The page exactly as GPT-6.3 Astra wrote it. Open it in any browser and tap the screen to pause and resume.",
+          },
+        },
+      },
+    ],
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "dog", locale: "ar" },
+    text: {
+      ar: {
+        title: "كود خدعة الكلب اللي يختفي",
+        description:
+          "كلب يجري يبان بس والصفحة شغّالة، ولما توقّفها يختفي. الكود كامل كتبه GPT-6.3 Astra من طلب بالعربي، مع شرح كيف تشتغل وكيف تعدّل فيها.",
+        ogTagline: "ما شاف الكلب ولا مرة",
+        ogChips: ["الكود كامل", "HTML", "PDF"],
+        intro: [
+          "طلبنا من GPT-6.3 Astra بالعربي خدعة بصرية: كلب يجري يبان بس والفيديو شغّال، ولما توقّفه يختفي. كتب الصفحة كاملة، وهي هنا كما هي بدون أي تعديل.",
+          "في الملف: كيف تشغّلها في دقيقة، الطلب اللي أرسلناه، كيف تشتغل الخدعة (مع قياسنا على 720 لقطة)، والسطور اللي تقدر تغيّرها، والكود كامل.",
+        ],
+        contents: [
+          { label: "جرّبها", text: "افتح illusion.html في أي متصفح، واضغط على الشاشة عشان توقّف وتكمّل." },
+          { label: "الطلب", text: "الطلب اللي أرسلناه للنموذج حرفياً، والتعديل الوحيد اللي طلبناه بعده." },
+          { label: "كيف تشتغل", text: "نقاط عشوائية ثابتة، ونقاط الكلب بس تتحرك، وعقلك يجمع اللي يتحرك سوا." },
+          { label: "الكود", text: "الصفحة كاملة (HTML وJavaScript)، بدون أي مكتبة." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «كود خدعة الكلب اللي يختفي» من GAOBA AI",
+        requirements: ["أي متصفح، في الجوال أو الكمبيوتر."],
+        footnotes: [
+          {
+            title: "جرّبها مباشرة",
+            text: "الصفحة نفسها شغّالة على الموقع: اضغط على الشاشة عشان توقّف وتكمّل.",
+            link: { label: "افتح الخدعة", url: "https://gaoba.vercel.app/resources/dog-illusion/illusion.html" },
+          },
+          {
+            title: "إعلان OpenAI",
+            text: "OpenAI قالت إن GPT-6.3 Astra تحسّن في التفكير البصري والبرمجة، وصار أقوى في صناعة الفيديو والأنيميشن.",
+            link: { label: "افتح الإعلان", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
+          },
+          {
+            title: "ليش عقلك يشوف الكلب",
+            text: "العقل يجمع الأشياء اللي تتحرك بنفس الطريقة ويشوفها جسم واحد (المصير المشترك)، وهذا اللي يكشف أي تمويه لما يتحرك.",
+            link: { label: "Wagemans 2012", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/" },
+          },
+        ],
+      },
+      en: {
+        title: "The code of the disappearing dog illusion",
+        description:
+          "A running dog you can only see while the page plays; pause it and it's gone. The full code, written by GPT-6.3 Astra from a request in Arabic, with how it works and how to change it.",
+        ogTagline: "It never saw the dog",
+        ogChips: ["Full code", "HTML", "PDF"],
+        intro: [
+          "We asked GPT-6.3 Astra, in Arabic, for an optical illusion: a running dog you only see while the video plays, which disappears when you pause it. It wrote the whole page, included here unchanged.",
+          "Inside: how to run it in a minute, the request we sent, how the illusion works (with our measurement over 720 frames), the lines you can change, and the full code.",
+        ],
+        contents: [
+          { label: "Try it", text: "Open illusion.html in any browser and tap the screen to pause and resume." },
+          { label: "The request", text: "The exact request we sent the model, and the one change we asked for after." },
+          { label: "How it works", text: "Static random dots, only the dog's dots move, and your brain groups what moves together." },
+          { label: "The code", text: "The whole page (HTML and JavaScript), no libraries." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «The code of the disappearing dog illusion»",
+        requirements: ["Any browser, on a phone or a computer."],
+        footnotes: [
+          {
+            title: "Try it live",
+            text: "The same page runs on this site: tap the screen to pause and resume.",
+            link: { label: "Open the illusion", url: "https://gaoba.vercel.app/resources/dog-illusion/illusion.html" },
+          },
+          {
+            title: "OpenAI's announcement",
+            text: "OpenAI says GPT-6.3 Astra improved in visual reasoning and coding, and is better at creating videos and animations.",
+            link: { label: "Open the announcement", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
+          },
+          {
+            title: "Why your brain sees the dog",
+            text: "The brain groups things that move the same way into one object (common fate), which is what breaks any camouflage once it moves.",
+            link: { label: "Wagemans 2012", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «31» gift of the reel app-speed-31 (REELS/app-speed-31 in the reels repo). The PDF is that reel's
     // gift/app-speed-31-gaoba.pdf, built from gift/tips.mjs by gift/build.mjs: the 31 speed tips of the reel, each with
     // what / why / how and its official source page (checked 2026-12-14); the English text is a translation.
