@@ -101,6 +101,92 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «GOOGLE» gift of the reel google-agents (REELS/google-agents in the reels repo). The PDF is that reel's
+    // gift/google-agents-gaoba.pdf, built by gift/build.mjs from gift/path.mjs: seven official Google Cloud Tech videos in
+    // learning order (first agent → Cloud Run → multi-agent → MCP → loop → graph), each with its hands-on lab. Titles,
+    // durations, dates and links checked on YouTube and the codelab pages on 2026-12-17. The English text is a translation.
+    slug: "google-agents",
+    category: "guide",
+    published: "2026-12-17",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/google-agents/og-ar.png",
+      en: "/resources/google-agents/og-en.png",
+    },
+    file: {
+      path: "/resources/google-agents/resource_guide.pdf",
+      downloadName: "google-ai-agents-path-ar.pdf",
+      type: "application/pdf",
+      pages: 4,
+      bytes: 713025,
+    },
+    source: { name: "Google Cloud Tech (YouTube)", author: "Google", url: "https://www.youtube.com/@googlecloudtech" },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "google", locale: "ar" },
+    text: {
+      ar: {
+        title: "مسار Google لبناء وكلاء الذكاء الاصطناعي",
+        description:
+          "7 فيديوهات رسمية من Google Cloud Tech بالترتيب (52 دقيقة تقريبًا)، مع مختبر عملي لكل خطوة: أول وكيل، النشر على Cloud Run، فريق وكلاء، MCP، loop وgraph engineering.",
+        ogTagline: "7 فيديوهات رسمية من Google بالترتيب",
+        ogChips: ["7 فيديوهات", "مختبرات عملية", "PDF"],
+        intro: [
+          "Google Cloud Tech نشرت فيديوهات قصيرة عن بناء وكلاء الذكاء الاصطناعي، بس متفرّقة على أكثر من قائمة. الملف ذا يرتّبها لك في مسار واحد: سبع فيديوهات، 52 دقيقة تقريبًا.",
+          "لكل فيديو: إيش تتعلم منه، رابطه، والمختبر العملي اللي تجرّب فيه بيدك في المتصفح (Cloud Shell Editor أو Colab)، مع ملاحظة واضحة عن التكلفة.",
+        ],
+        contents: [
+          { label: "البداية", text: "أول وكيل بـ ADK، وبعدين نشره على Cloud Run." },
+          { label: "الفريق والأدوات", text: "عدة وكلاء يتقاسمون الشغل، وربطهم بأدوات حقيقية عن طريق MCP." },
+          { label: "Loop وGraph", text: "الوكيل اللي يراجع نتيجته ويعيد، وتنظيم المهام المعقّدة في graph." },
+          { label: "بعدها", text: "فيديو Google الأحدث عن تشغيل الوكلاء في الإنتاج (27 دقيقة)." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «مسار Google لبناء وكلاء الذكاء الاصطناعي» من GAOBA AI",
+        requirements: [
+          "أساسيات Python.",
+          "حساب Google. أغلب المختبرات تحتاج مشروع Google Cloud مفعّل فيه الدفع (للمستخدم الجديد تجربة مجانية بـ 300$)، ومختبر الـ graph له طريق مجاني بمفتاح AI Studio.",
+        ],
+        footnotes: [
+          {
+            title: "ليش 7 فيديوهات مش 21؟",
+            text: "انتشر إن Google نزّلت «كورس واحد، 21 فيديو، ساعتين». ما لقينا قائمة بهالوصف في قناة Google Cloud Tech، فرتّبنا الفيديوهات الرسمية الحقيقية لنفس المواضيع.",
+            link: { label: "قناة Google Cloud Tech", url: "https://www.youtube.com/@googlecloudtech" },
+          },
+        ],
+      },
+      en: {
+        title: "Google's path to building AI agents",
+        description:
+          "Seven official Google Cloud Tech videos in order (about 52 minutes), each with a hands-on lab: your first agent, deploying to Cloud Run, multi-agent teams, MCP, loop and graph engineering.",
+        ogTagline: "7 official Google videos, in order",
+        ogChips: ["7 videos", "Hands-on labs", "PDF"],
+        intro: [
+          "Google Cloud Tech has published short videos on building AI agents, spread across several playlists. This file puts them in one path: seven videos, about 52 minutes.",
+          "For each video: what you learn, its link, and the hands-on lab to try it yourself in the browser (Cloud Shell Editor or Colab), with a clear note on cost.",
+        ],
+        contents: [
+          { label: "Start", text: "Your first agent with ADK, then deploying it to Cloud Run." },
+          { label: "Team and tools", text: "Several agents splitting the work, connected to real tools through MCP." },
+          { label: "Loop and graph", text: "Agents that check their own result and retry, and graphs for complex flows." },
+          { label: "Next", text: "Google's newest video on running agents in production (27 minutes)." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «Google's path to building AI agents»",
+        requirements: [
+          "Basic Python.",
+          "A Google account. Most labs need a Google Cloud project with billing enabled (new users get a $300 free trial); the graph lab has a free path with an AI Studio key.",
+        ],
+        footnotes: [
+          {
+            title: "Why 7 videos, not 21?",
+            text: "Posts claimed Google released «one course, 21 videos, two hours». We found no such playlist on the Google Cloud Tech channel, so we ordered the real official videos on the same topics.",
+            link: { label: "Google Cloud Tech channel", url: "https://www.youtube.com/@googlecloudtech" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «كود» gift of the reel dog-illusion (REELS/dog-illusion in the reels repo). The PDF is that reel's
     // gift/dog-illusion-gaoba.pdf, built by gift/build.mjs: how to run the page, the prompt we sent, how the illusion works
     // (our measurement on 720 frames), what to change, the sources, and the full code. illusion.html is the page exactly as
