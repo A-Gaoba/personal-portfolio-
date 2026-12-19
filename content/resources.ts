@@ -119,7 +119,7 @@ export const resources: Resource[] = [
       downloadName: "persistent-mode-prompt-ar.pdf",
       type: "application/pdf",
       pages: 5,
-      bytes: 807546,
+      bytes: 807247,
     },
     source: {
       name: "openai/codex · persistent_mode.md",
