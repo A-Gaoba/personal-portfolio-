@@ -101,6 +101,86 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «برومبت» gift of the carousel 2026-12-19-persistent-mode (GAOBA-Content-Studio/content/carousels/…). The PDF is
+    // that carousel's gift/persistent-mode-gaoba.pdf (5 pages), printed from gift/guide.html: OpenAI's
+    // codex-rs/prompts/templates/persistent_mode.md quoted verbatim (Apache-2.0, last changed 2026-12-07, commit 085bf37)
+    // with GAOBA's Arabic translation, the five rules as a copyable block (GAOBA's summary, labelled as such), and the goal
+    // template from OpenAI's «Long-running work» page (checked 2026-12-19). The English text is a translation.
+    slug: "persistent-mode",
+    category: "guide",
+    published: "2026-12-19",
+    inLanguage: ["ar", "en"],
+    image: {
+      ar: "/resources/persistent-mode/og-ar.png",
+      en: "/resources/persistent-mode/og-en.png",
+    },
+    file: {
+      path: "/resources/persistent-mode/resource_guide.pdf",
+      downloadName: "persistent-mode-prompt-ar.pdf",
+      type: "application/pdf",
+      pages: 5,
+      bytes: 807546,
+    },
+    source: {
+      name: "openai/codex · persistent_mode.md",
+      author: "OpenAI",
+      url: "https://github.com/openai/codex/blob/main/codex-rs/prompts/templates/persistent_mode.md",
+      license: "Apache-2.0",
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "prompt", locale: "ar" },
+    text: {
+      ar: {
+        title: "برومبت Persistent Mode من OpenAI، كامل بالعربي",
+        description:
+          "الـ13 سطر اللي تخلّي Codex يكمّل شغله لحاله: النص الأصلي مع الترجمة، القواعد الخمس جاهزة للنسخ لأي Agent، وقالب الهدف.",
+        ogTagline: "النص الأصلي + الترجمة + قالب الهدف",
+        ogChips: ["Persistent Mode", "Codex", "GPT-6.3 Astra"],
+        intro: [
+          "في Codex، persistent مستوى تفكير جديد: الوكيل ما يوقف بعد ما يرد، يكمّل يتابع النتيجة ويتحقق إن التعديل اشتغل وينتظر العمليات الطويلة. التعليمات اللي يمشي عليها ملف واحد من 13 سطر، منشور في مستودع Codex المفتوح.",
+          "في الملف: النص الأصلي فقرة فقرة مع ترجمته، كيف تشغّل الوضع، القواعد الخمس ملخّصة وجاهزة تنسخها لأي Agent، وقالب هدف بأربع خانات.",
+        ],
+        contents: [
+          { label: "النص والترجمة", text: "الست فقرات كما هي في persistent_mode.md، وتحت كل فقرة ترجمتها." },
+          { label: "كيف تشغّله", text: "زر ∞ مع GPT-6.3 Astra في التطبيق، و/persistent أو /goal في الـCLI." },
+          { label: "القواعد الخمس", text: "كتلة جاهزة تنسخها في CLAUDE.md أو Rules حق Cursor أو أي وكيل." },
+          { label: "قالب الهدف", text: "النتيجة، القيود، كيف نتحقق، ومتى يوقف، مع مثال OpenAI." },
+        ],
+        fileLanguage: "العربية (والنص الأصلي بالإنجليزي)",
+        imageAlt: "غلاف «برومبت Persistent Mode من OpenAI، كامل بالعربي» من GAOBA AI",
+        requirements: ["Persistent Mode نفسه يحتاج Codex وموديل يدعمه. القواعد الخمس تنفع مع أي Agent."],
+        footnotes: [
+          { title: "النص الأصلي", text: "persistent_mode.md في مستودع openai/codex (رخصة Apache-2.0).", link: { label: "افتح الملف", url: "https://github.com/openai/codex/blob/main/codex-rs/prompts/templates/persistent_mode.md" } },
+          { title: "صفحة OpenAI", text: "Long-running work: Persistent mode وGoal mode.", link: { label: "افتح الصفحة", url: "https://developers.openai.com/codex/long-running-work" } },
+        ],
+      },
+      en: {
+        title: "OpenAI's Persistent Mode prompt, in full in Arabic",
+        description:
+          "The 13 lines that keep Codex working on its own: the original text with an Arabic translation, the five rules ready to copy into any agent, and a goal template.",
+        ogTagline: "Original + translation + goal template",
+        ogChips: ["Persistent Mode", "Codex", "GPT-6.3 Astra"],
+        intro: [
+          "In Codex, persistent is a new reasoning effort: the agent doesn't stop after it answers, it keeps following up on the result, verifies the change took effect and waits on long processes. The instructions it follows are one 13-line file in Codex's open repository.",
+          "The file gives the original text paragraph by paragraph with its translation, how to turn the mode on, the five rules summarised and ready to copy into any agent, and a four-part goal template.",
+        ],
+        contents: [
+          { label: "Text and translation", text: "The six paragraphs as they are in persistent_mode.md, each followed by its translation." },
+          { label: "How to turn it on", text: "The ∞ button with GPT-6.3 Astra in the app, and /persistent or /goal in the CLI." },
+          { label: "The five rules", text: "A ready block to paste into CLAUDE.md, Cursor's Rules or any agent." },
+          { label: "Goal template", text: "Outcome, constraints, verification and when to stop, with OpenAI's example." },
+        ],
+        fileLanguage: "Arabic (with the original English text)",
+        imageAlt: "Cover of GAOBA AI's «OpenAI's Persistent Mode prompt, in full in Arabic»",
+        requirements: ["Persistent Mode itself needs Codex and a model that supports it. The five rules work with any agent."],
+        footnotes: [
+          { title: "Original text", text: "persistent_mode.md in the openai/codex repository (Apache-2.0 license).", link: { label: "Open the file", url: "https://github.com/openai/codex/blob/main/codex-rs/prompts/templates/persistent_mode.md" } },
+          { title: "OpenAI's page", text: "Long-running work: Persistent mode and Goal mode.", link: { label: "Open the page", url: "https://developers.openai.com/codex/long-running-work" } },
+        ],
+      },
+    },
+  },
+  {
     // The «plugins» gift of the reel claude-plugins-5 (REELS/claude-plugins-5 in the reels repo). The PDF is that reel's
     // gift/claude-plugins-5-gaoba.pdf (2 pages), built by gift/build.mjs from gift/guide.html: five Claude Code plugins,
     // what each does, its install command as its README gives it, stars and link (GitHub, checked 2026-12-19). The
