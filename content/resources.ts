@@ -101,6 +101,87 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «plugins» gift of the reel claude-plugins-5 (REELS/claude-plugins-5 in the reels repo). The PDF is that reel's
+    // gift/claude-plugins-5-gaoba.pdf (2 pages), built by gift/build.mjs from gift/guide.html: five Claude Code plugins,
+    // what each does, its install command as its README gives it, stars and link (GitHub, checked 2026-12-19). The
+    // English text is a translation.
+    slug: "claude-plugins-5",
+    category: "guide",
+    published: "2026-12-19",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/claude-plugins-5/og-ar.png",
+      en: "/resources/claude-plugins-5/og-en.png",
+    },
+    file: {
+      path: "/resources/claude-plugins-5/resource_guide.pdf",
+      downloadName: "claude-code-plugins-ar.pdf",
+      type: "application/pdf",
+      pages: 2,
+      bytes: 578072,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "plugins", locale: "ar" },
+    text: {
+      ar: {
+        title: "خمس plugins لـ Claude Code، ببلاش",
+        description:
+          "Superpowers وClaude BugHunter وDiagram Design وApp Store Compliance وCLI-Anything: ايش يسوي كل واحد، أمر التثبيت، والرابط.",
+        ogTagline: "كلها مجانية على GitHub",
+        ogChips: ["Superpowers", "BugHunter", "CLI-Anything"],
+        intro: [
+          "خمس plugins مفتوحة المصدر تزيد Claude Code قدرات: يخطط قبل ما يكتب الكود، يدوّر الثغرات في تطبيقك، يرسم diagrams بألوانك، يفحص تطبيقك قبل ما ترفعه للمتجر، ويتحكم في برامج مثل Blender وGIMP.",
+          "لكل واحد في الملف: ايش يسوي، أمر التثبيت كما هو في صفحته، عدد النجوم على GitHub، والرابط.",
+        ],
+        contents: [
+          { label: "Superpowers", text: "يسألك ايش تبني، يكتب الخطة، ويشغّل agents تنفّذ وتراجع كل مهمة." },
+          { label: "Claude BugHunter", text: "87 skill من 681 بلاغ ثغرة منشور، لفحص تطبيقك أنت." },
+          { label: "Diagram Design", text: "diagram نظيف من جملة، بألوان وخطوط موقعك." },
+          { label: "App Store Compliance", text: "128 نمط رفض من App Store وGoogle Play قبل ما ترفع تطبيقك." },
+          { label: "CLI-Anything", text: "يخلي Claude يشغّل برامج مثل Blender وGIMP وOBS." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «خمس plugins لـ Claude Code» من GAOBA AI",
+        requirements: ["Claude Code على جهازك. App Store Compliance يحتاج Claude Code إصدار 2.1.275 أو أحدث."],
+        footnotes: [
+          { title: "Superpowers", text: "صفحة المشروع على GitHub.", link: { label: "افتح الصفحة", url: "https://github.com/obra/superpowers" } },
+          { title: "Claude BugHunter", text: "صفحة المشروع على GitHub.", link: { label: "افتح الصفحة", url: "https://github.com/elementalsouls/Claude-BugHunter" } },
+          { title: "Diagram Design", text: "صفحة المشروع على GitHub.", link: { label: "افتح الصفحة", url: "https://github.com/cathrynlavery/diagram-design" } },
+          { title: "App Store Compliance", text: "صفحة المشروع على GitHub.", link: { label: "افتح الصفحة", url: "https://github.com/mjmirza/app-store-compliance" } },
+          { title: "CLI-Anything", text: "صفحة المشروع على GitHub.", link: { label: "افتح الصفحة", url: "https://github.com/HKUDS/CLI-Anything" } },
+        ],
+      },
+      en: {
+        title: "Five Claude Code plugins, all free",
+        description:
+          "Superpowers, Claude BugHunter, Diagram Design, App Store Compliance and CLI-Anything: what each one does, its install command and its link.",
+        ogTagline: "All free on GitHub",
+        ogChips: ["Superpowers", "BugHunter", "CLI-Anything"],
+        intro: [
+          "Five open-source plugins that give Claude Code new abilities: it plans before it codes, hunts for holes in your app, draws diagrams in your colours, checks your app before you submit it, and drives programs like Blender and GIMP.",
+          "For each one the file gives what it does, its install command as its page gives it, its GitHub stars and its link.",
+        ],
+        contents: [
+          { label: "Superpowers", text: "Asks what you are building, writes the plan, and runs agents that build and review every task." },
+          { label: "Claude BugHunter", text: "87 skills from 681 disclosed reports, for testing your own app." },
+          { label: "Diagram Design", text: "A clean diagram from one sentence, in your site's colours and fonts." },
+          { label: "App Store Compliance", text: "128 App Store and Google Play rejection patterns, before you submit." },
+          { label: "CLI-Anything", text: "Lets Claude drive programs like Blender, GIMP and OBS." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «Five Claude Code plugins»",
+        requirements: ["Claude Code on your computer. App Store Compliance needs Claude Code 2.1.275 or later."],
+        footnotes: [
+          { title: "Superpowers", text: "The project's GitHub page.", link: { label: "Open the page", url: "https://github.com/obra/superpowers" } },
+          { title: "Claude BugHunter", text: "The project's GitHub page.", link: { label: "Open the page", url: "https://github.com/elementalsouls/Claude-BugHunter" } },
+          { title: "Diagram Design", text: "The project's GitHub page.", link: { label: "Open the page", url: "https://github.com/cathrynlavery/diagram-design" } },
+          { title: "App Store Compliance", text: "The project's GitHub page.", link: { label: "Open the page", url: "https://github.com/mjmirza/app-store-compliance" } },
+          { title: "CLI-Anything", text: "The project's GitHub page.", link: { label: "Open the page", url: "https://github.com/HKUDS/CLI-Anything" } },
+        ],
+      },
+    },
+  },
+  {
     // The «agent» gift of the reel wrong-claude (REELS/wrong-claude in the reels repo). The PDF is that reel's
     // gift/wrong-claude-gaoba.pdf (4 pages), built by gift/build.mjs from gift/guide.html: installing OpenCode, Claude Code
     // and Codex step by step. Plans, free models and commands come from the official pages listed in the PDF (checked
