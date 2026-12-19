@@ -101,6 +101,105 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «agent» gift of the reel wrong-claude (REELS/wrong-claude in the reels repo). The PDF is that reel's
+    // gift/wrong-claude-gaoba.pdf (4 pages), built by gift/build.mjs from gift/guide.html: installing OpenCode, Claude Code
+    // and Codex step by step. Plans, free models and commands come from the official pages listed in the PDF (checked
+    // 2026-12-19); the English text is a translation.
+    slug: "agent-install",
+    category: "guide",
+    published: "2026-12-19",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/agent-install/og-ar.png",
+      en: "/resources/agent-install/og-en.png",
+    },
+    file: {
+      path: "/resources/agent-install/resource_guide.pdf",
+      downloadName: "agent-install-guide-ar.pdf",
+      type: "application/pdf",
+      pages: 4,
+      bytes: 941318,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "install", locale: "ar" },
+    text: {
+      ar: {
+        title: "دليل تثبيت الـ Agent خطوة بخطوة",
+        description:
+          "كيف تنزّل OpenCode أو Claude Code أو Codex على جهازك، تفتح فيه مجلد، وتخليه يسوي المهمة بنفسه. حتى لو عمرك ما فتحت Terminal.",
+        ogTagline: "حتى لو عمرك ما فتحت Terminal",
+        ogChips: ["OpenCode", "Claude Code", "Codex"],
+        intro: [
+          "موقع Claude والشات العادي يكتبوا لك بس: ما يشوفوا ملفاتك، ولا يشغّلوا أي شي. عشان الذكاء الاصطناعي يسوي المهمة بنفسه على جهازك، تحتاج Agent: برنامج تنزّله ويشتغل من داخل جهازك.",
+          "الدليل ذا يمشيك خطوة خطوة في ثلاثة: OpenCode (فيه موديلات مجانية تجربها بدون حساب)، Claude Code (يحتاج اشتراك Claude مدفوع)، وCodex (داخل في حساب ChatGPT). لكل واحد التطبيق بأزرار، وأوامر الـ Terminal لو تشتيها.",
+        ],
+        contents: [
+          { label: "الشات والـ Agent", text: "جدول يوضح ليش Claude قال لك «ما عندي وصول لجهازك»، وايش يتغير مع الـ Agent." },
+          { label: "قبل ما تبدأ", text: "أربع قواعد أمان، والـ Terminal في دقيقة لـ Windows وMac." },
+          { label: "التثبيت", text: "OpenCode وClaude Code وCodex خطوة بخطوة: التطبيق، وأوامر الـ Terminal الرسمية." },
+          { label: "أول مهامك", text: "وش تختار حسب اشتراكك، وخمس مهام تجربها بكلامك العادي." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «دليل تثبيت الـ Agent خطوة بخطوة» من GAOBA AI",
+        requirements: ["جهاز Windows أو Mac أو Linux. OpenCode يكفيه موديل مجاني؛ Claude Code يحتاج اشتراك Claude Pro أو أعلى؛ Codex يحتاج حساب ChatGPT."],
+        footnotes: [
+          {
+            title: "OpenCode: موديلات مجانية بدون حساب",
+            text: "الصفحة الرئيسية: ابدأ بالموديلات المجانية، بدون حساب.",
+            link: { label: "افتح الصفحة", url: "https://opencode.ai/" },
+          },
+          {
+            title: "الخطط اللي فيها Claude Code",
+            text: "Claude Code في Pro وMax وما فوق، ومش في الخطة المجانية.",
+            link: { label: "افتح الصفحة", url: "https://claude.com/pricing" },
+          },
+          {
+            title: "Codex داخل في خطط ChatGPT",
+            text: "صفحة Codex: داخل في خطة ChatGPT حقك.",
+            link: { label: "افتح الصفحة", url: "https://chatgpt.com/codex" },
+          },
+        ],
+      },
+      en: {
+        title: "Installing an AI agent, step by step",
+        description:
+          "How to install OpenCode, Claude Code or Codex on your computer, open a folder in it, and let it do the task itself. Even if you have never opened a terminal.",
+        ogTagline: "Even if you have never opened a terminal",
+        ogChips: ["OpenCode", "Claude Code", "Codex"],
+        intro: [
+          "The Claude website and ordinary chat can only write to you: they can't see your files or run anything. For AI to do a task on your computer by itself, you need an agent: a program you install that works from inside your computer.",
+          "This guide walks you through three of them: OpenCode (free models you can try without an account), Claude Code (needs a paid Claude plan) and Codex (included with your ChatGPT account). Each has a regular app with buttons, plus the terminal commands if you want them.",
+        ],
+        contents: [
+          { label: "Chat vs agent", text: "A table showing why Claude said «I don't have access to your computer», and what changes with an agent." },
+          { label: "Before you start", text: "Four safety rules, and the terminal in one minute for Windows and Mac." },
+          { label: "Installing", text: "OpenCode, Claude Code and Codex step by step: the app, and the official terminal commands." },
+          { label: "Your first tasks", text: "Which one to pick for your subscription, and five tasks to try in plain words." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «Installing an AI agent, step by step»",
+        requirements: ["A Windows, Mac or Linux computer. OpenCode works with a free model; Claude Code needs Claude Pro or higher; Codex needs a ChatGPT account."],
+        footnotes: [
+          {
+            title: "OpenCode: free models, no account",
+            text: "The home page: start with the free models, no account needed.",
+            link: { label: "Open the page", url: "https://opencode.ai/" },
+          },
+          {
+            title: "Plans that include Claude Code",
+            text: "Claude Code is in Pro, Max and above, not in the Free plan.",
+            link: { label: "Open the page", url: "https://claude.com/pricing" },
+          },
+          {
+            title: "Codex is included in ChatGPT plans",
+            text: "The Codex page: included in your ChatGPT plan.",
+            link: { label: "Open the page", url: "https://chatgpt.com/codex" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «GOOGLE» gift of the reel google-agents (REELS/google-agents in the reels repo). The PDF is that reel's
     // gift/google-agents-gaoba.pdf, built by gift/build.mjs from gift/path.mjs: seven official Google Cloud Tech videos in
     // learning order (first agent → Cloud Run → multi-agent → MCP → loop → graph), each with its hands-on lab. Titles,
