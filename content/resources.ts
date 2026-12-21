@@ -101,6 +101,83 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «مفاهيم» gift of the reel ai-concepts-5 (REELS/ai-concepts-5 in the reels repo). The PDF is that reel's
+    // gift/ai-concepts-gaoba.pdf (6 pages), built by gift/build.mjs from gift/guide.html: 20 AI concepts, each with what
+    // it is, an everyday analogy and why it matters. Its numbers are our saved runs (tiktoken, bge-m3, GPT-5.5 logprobs)
+    // or published sources listed in the PDF (checked 2026-12-21); the English text is a translation.
+    slug: "ai-concepts-5",
+    category: "guide",
+    published: "2026-12-22",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/ai-concepts-5/og-ar.png",
+      en: "/resources/ai-concepts-5/og-en.png",
+    },
+    file: {
+      path: "/resources/ai-concepts-5/resource_guide.pdf",
+      downloadName: "ai-concepts-20-ar.pdf",
+      type: "application/pdf",
+      pages: 6,
+      bytes: 864335,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "concepts", locale: "ar" },
+    text: {
+      ar: {
+        title: "20 مفهوم في الذكاء الاصطناعي، بالتفصيل",
+        description:
+          "من Training لين Evals: ايش هو كل مفهوم، تشبيه من الحياة، وليش يهمك. مع أرقام من تجارب حقيقية: tokens، embeddings، وtemperature.",
+        ogTagline: "كل واحد يوصلك للي بعده",
+        ogChips: ["Tokens", "RAG", "Agent"],
+        intro: [
+          "عشرين مفهوم بالترتيب اللي يبني بعضه: كيف يتدرّب النموذج، كيف يقرأ النص، كيف يطلع الجواب، ليش يغلط بثقة، وكيف تربطه بمستنداتك وأدواتك.",
+          "لكل مفهوم ثلاثة أسطر: ايش هو، تشبيه من الحياة، وليش يهمك. والأرقام من تجارب حفظناها أو من مصادر منشورة، والأمثلة مكتوب عليها «مثال».",
+        ],
+        contents: [
+          { label: "كيف يتبنى النموذج", text: "Training، Parameters، Inference، Tokens، Embeddings، Attention، Context window." },
+          { label: "كيف يطلع الجواب", text: "Prefill، Decode، KV cache، Paged attention، Continuous batching." },
+          { label: "ليش يطلع كذا", text: "Temperature (بأرقام GPT-5.5) وHallucination." },
+          { label: "الحل والأدوات", text: "RAG، Vector database، Tool calling، Agent، MCP، Evals." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «20 مفهوم في الذكاء الاصطناعي» من GAOBA AI",
+        requirements: ["ما تحتاج شي: الملف للقراءة، ومكتوب لأي واحد يستخدم ChatGPT أو Claude."],
+        footnotes: [
+          { title: "Tokens", text: "الـ tokenizer اللي قسنا به القطع وأرقامها (o200k_base).", link: { label: "افتح الصفحة", url: "https://github.com/openai/tiktoken" } },
+          { title: "Context window", text: "صفحة نماذج Anthropic (مليون token لـ Claude Opus 5.6).", link: { label: "افتح الصفحة", url: "https://platform.claude.com/docs/en/models/overview" } },
+          { title: "Hallucination", text: "ليش النماذج تهلوس، من OpenAI.", link: { label: "افتح الصفحة", url: "https://openai.com/index/why-language-models-hallucinate/" } },
+          { title: "RAG", text: "البحث الأصلي (Lewis وآخرين، 2020).", link: { label: "افتح الصفحة", url: "https://arxiv.org/abs/2005.11401" } },
+        ],
+      },
+      en: {
+        title: "20 AI concepts, explained",
+        description:
+          "From Training to Evals: what each concept is, an everyday analogy, and why it matters. With numbers from real runs: tokens, embeddings and temperature.",
+        ogTagline: "Each one leads to the next",
+        ogChips: ["Tokens", "RAG", "Agent"],
+        intro: [
+          "Twenty concepts in the order they build on each other: how a model is trained, how it reads text, how the answer comes out, why it can be confidently wrong, and how to connect it to your documents and tools.",
+          "Each concept gets three lines: what it is, an everyday analogy, and why it matters. Numbers come from our saved runs or published sources, and examples are marked «مثال» (example).",
+        ],
+        contents: [
+          { label: "How the model is built", text: "Training, Parameters, Inference, Tokens, Embeddings, Attention, Context window." },
+          { label: "How the answer comes out", text: "Prefill, Decode, KV cache, Paged attention, Continuous batching." },
+          { label: "Why it answers that way", text: "Temperature (with GPT-5.5 numbers) and Hallucination." },
+          { label: "Fixes and tools", text: "RAG, Vector database, Tool calling, Agent, MCP, Evals." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «20 AI concepts»",
+        requirements: ["Nothing: the file is for reading, written for anyone who uses ChatGPT or Claude."],
+        footnotes: [
+          { title: "Tokens", text: "The tokenizer we used for the pieces and their IDs (o200k_base).", link: { label: "Open the page", url: "https://github.com/openai/tiktoken" } },
+          { title: "Context window", text: "Anthropic's models page (1M tokens for Claude Opus 5.6).", link: { label: "Open the page", url: "https://platform.claude.com/docs/en/models/overview" } },
+          { title: "Hallucination", text: "Why language models hallucinate, from OpenAI.", link: { label: "Open the page", url: "https://openai.com/index/why-language-models-hallucinate/" } },
+          { title: "RAG", text: "The original paper (Lewis et al., 2020).", link: { label: "Open the page", url: "https://arxiv.org/abs/2005.11401" } },
+        ],
+      },
+    },
+  },
+  {
     // The «برومبت» gift of the carousel 2026-12-19-persistent-mode (GAOBA-Content-Studio/content/carousels/…). The PDF is
     // that carousel's gift/persistent-mode-gaoba.pdf (5 pages), printed from gift/guide.html: OpenAI's
     // codex-rs/prompts/templates/persistent_mode.md quoted verbatim (Apache-2.0, last changed 2026-12-07, commit 085bf37)
