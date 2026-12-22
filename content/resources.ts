@@ -101,6 +101,95 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «Deploy» gift of the reel deploy-7 (REELS/deploy-7 in the reels repo). The PDF is that reel's
+    // gift/deploy-7-gaoba.pdf (4 pages), built by gift/build.mjs from gift/guide.html: the seven deploy levels (FTP, Git,
+    // Docker, CI/CD, Preview, Blue-Green, Kubernetes), when each is enough, where it hurts and when to move up. Sources are
+    // the official docs listed in the PDF; the English text is a translation.
+    slug: "deploy-7",
+    category: "guide",
+    published: "2026-12-22",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/deploy-7/og-ar.png",
+      en: "/resources/deploy-7/og-en.png",
+    },
+    file: {
+      path: "/resources/deploy-7/resource_guide.pdf",
+      downloadName: "deploy-7-levels-guide-ar.pdf",
+      type: "application/pdf",
+      pages: 4,
+      bytes: 709007,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "deploy", locale: "ar" },
+    text: {
+      ar: {
+        title: "دليل الـ Deploy: السبع مستويات ومتى تنتقل لكل واحد",
+        description:
+          "من رفع ملف لين Kubernetes: لكل مستوى ايش هو، متى يكفيك، وين يتعب، والعلامة إنك تحتاج اللي بعده. مع خطوات «ابدأ من هنا» والغلطة الأشهر.",
+        ogTagline: "من رفع ملف لين Kubernetes",
+        ogChips: ["4 صفحات", "7 مستويات", "متى تنتقل"],
+        intro: [
+          "كل مستوى من مستويات الـ Deploy يحل مشكلة ما قدر عليها اللي قبله: FTP، Git، Docker، CI/CD، Preview، Blue-Green، Kubernetes.",
+          "الدليل يقول لك متى يكفيك كل مستوى ومتى تنتقل للي بعده، عشان ما تبدأ بـ Kubernetes لتطبيق فيه عشرة مستخدمين.",
+        ],
+        contents: [
+          { label: "جدول المستويات", text: "السبع مستويات في صفحة: متى تحتاج كل واحد، وعلامة إنك تحتاج اللي بعده." },
+          { label: "كل مستوى", text: "ايش هو، متى يكفيك، ووين يتعب، من FTP لين Kubernetes." },
+          { label: "ابدأ من هنا", text: "ست خطوات بالترتيب: Git، منصة تنشر لحالها، اختبارات، ثم الباقي لما تحتاجه." },
+          { label: "الغلطة الأشهر", text: "ليش Kubernetes لتطبيق صغير عبء مش حل." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «دليل الـ Deploy» من GAOBA AI",
+        requirements: ["ما تحتاج شي: الدليل للقراءة، ويفيدك لو تبني تطبيق أو موقع وتبغى تنشره."],
+        footnotes: [
+          {
+            title: "Kubernetes",
+            text: "التوثيق الرسمي: ايش هو Kubernetes وايش يسوي.",
+            link: { label: "افتح التوثيق", url: "https://kubernetes.io/docs/concepts/overview/" },
+          },
+          {
+            title: "Blue-Green",
+            text: "شرح Martin Fowler لطريقة النسختين.",
+            link: { label: "افتح المقال", url: "https://martinfowler.com/bliki/BlueGreenDeployment.html" },
+          },
+        ],
+      },
+      en: {
+        title: "The deploy guide: seven levels and when to move to each",
+        description:
+          "From uploading a file to Kubernetes: for each level what it is, when it is enough, where it hurts, and the sign you need the next one. With «start here» steps and the most common mistake.",
+        ogTagline: "From uploading a file to Kubernetes",
+        ogChips: ["4 pages", "7 levels", "when to move up"],
+        intro: [
+          "Each deploy level solves a problem the one before could not: FTP, Git, Docker, CI/CD, Preview, Blue-Green, Kubernetes.",
+          "The guide tells you when each level is enough and when to move up, so you don't start with Kubernetes for an app with ten users.",
+        ],
+        contents: [
+          { label: "The levels table", text: "All seven levels on one page: when you need each, and the sign you need the next." },
+          { label: "Each level", text: "What it is, when it is enough and where it hurts, from FTP to Kubernetes." },
+          { label: "Start here", text: "Six steps in order: Git, a platform that deploys for you, tests, then the rest when you need it." },
+          { label: "The common mistake", text: "Why Kubernetes for a small app is a burden, not a solution." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «Deploy guide»",
+        requirements: ["Nothing: the guide is for reading, and helps if you build an app or a site and want to ship it."],
+        footnotes: [
+          {
+            title: "Kubernetes",
+            text: "The official docs: what Kubernetes is and what it does.",
+            link: { label: "Open the docs", url: "https://kubernetes.io/docs/concepts/overview/" },
+          },
+          {
+            title: "Blue-Green",
+            text: "Martin Fowler's explanation of the two-copies method.",
+            link: { label: "Open the article", url: "https://martinfowler.com/bliki/BlueGreenDeployment.html" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «مفاهيم» gift of the reel ai-concepts-5 (REELS/ai-concepts-5 in the reels repo). The PDF is that reel's
     // gift/ai-concepts-gaoba.pdf (6 pages), built by gift/build.mjs from gift/guide.html: 20 AI concepts, each with what
     // it is, an everyday analogy and why it matters. Its numbers are our saved runs (tiktoken, bge-m3, GPT-5.5 logprobs)
