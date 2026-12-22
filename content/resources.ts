@@ -101,6 +101,164 @@ const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
 export const resources: Resource[] = [
   {
+    // The «أمان» gift of the reel security-12 (REELS/security-12 in the reels repo). The PDF is that reel's
+    // gift/security-12-gaoba.pdf (7 pages), built by gift/build.mjs from gift/guide.html: twelve security checks for your
+    // own app (Hashing, HTTPS, CORS, CSRF, Rate Limiting, RLS, Secrets, 2FA, Input Validation, Logging, Backups, Least
+    // Privilege), how to check and fix each one, with its official source (OWASP, Supabase…); the English text is a translation.
+    slug: "security-12",
+    category: "guide",
+    published: "2026-12-22",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/security-12/og-ar.png",
+      en: "/resources/security-12/og-en.png",
+    },
+    file: {
+      path: "/resources/security-12/resource_guide.pdf",
+      downloadName: "security-checks-guide-ar.pdf",
+      type: "application/pdf",
+      pages: 7,
+      bytes: 827658,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "aman", locale: "ar" },
+    text: {
+      ar: {
+        title: "دليل فحص الأمان: اثنعش قطعة قبل ما تطلق تطبيقك",
+        description:
+          "اثنعش فحص لتطبيقك: كلمات السر، HTTPS، CORS، CSRF، Rate Limiting، RLS، المفاتيح، 2FA، والباقي. لكل وحدة كيف تفحصها بنفسك وكيف تصلّحها، مع المصدر الرسمي.",
+        ogTagline: "اثنعش فحص قبل ما تطلق",
+        ogChips: ["7 صفحات", "12 فحص", "قائمة قبل الإطلاق"],
+        intro: [
+          "تطبيق ينخترق بسبب سطر واحد منسي. الدليل يمر على اثنعش قطعة، كل وحدة بفحص تسويه بنفسك على تطبيقك.",
+          "افحص تطبيقك أنت بس، أو تطبيق معك إذن مكتوب بفحصه.",
+        ],
+        contents: [
+          { label: "الجدول", text: "الاثنعش قطعة في صفحة، والفحص في سطر." },
+          { label: "كل قطعة", text: "كيف تفحصها، كيف تصلّحها، والمصدر الرسمي." },
+          { label: "أوامر جاهزة", text: "RLS في Supabase، وتدوير على المفاتيح في الكود." },
+          { label: "قبل ما تطلق", text: "قائمة تأشّر عليها قبل الإطلاق." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «دليل فحص الأمان» من GAOBA AI",
+        requirements: ["تطبيقك أنت، أو إذن مكتوب بفحص التطبيق."],
+        footnotes: [
+          {
+            title: "OWASP",
+            text: "أوراق OWASP المختصرة لكل فحص.",
+            link: { label: "افتح OWASP", url: "https://cheatsheetseries.owasp.org/" },
+          },
+        ],
+      },
+      en: {
+        title: "The security check guide: twelve pieces before you launch your app",
+        description:
+          "Twelve checks for your app: passwords, HTTPS, CORS, CSRF, rate limiting, RLS, secrets, 2FA and the rest. For each one how to check it yourself and how to fix it, with the official source.",
+        ogTagline: "Twelve checks before you launch",
+        ogChips: ["7 pages", "12 checks", "pre-launch list"],
+        intro: [
+          "An app gets breached because of one forgotten line. The guide goes through twelve pieces, each with a check you run on your own app.",
+          "Check only your own app, or one you have written permission to test.",
+        ],
+        contents: [
+          { label: "The table", text: "All twelve pieces on one page, one check per line." },
+          { label: "Each piece", text: "How to check it, how to fix it, and the official source." },
+          { label: "Ready commands", text: "RLS in Supabase, and searching your code for keys." },
+          { label: "Before launch", text: "A checklist to tick before you launch." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «Security check guide»",
+        requirements: ["Your own app, or written permission to test the app."],
+        footnotes: [
+          {
+            title: "OWASP",
+            text: "OWASP's cheat sheets for each check.",
+            link: { label: "Open OWASP", url: "https://cheatsheetseries.owasp.org/" },
+          },
+        ],
+      },
+    },
+  },
+  {
+    // The «قالب» gift of the reel two-prompts (REELS/two-prompts in the reels repo). The PDF is that reel's
+    // gift/two-prompts-gaoba.pdf (3 pages), built by gift/build.mjs from gift/guide.html: the five-part prompt template
+    // (role, details, example, format, steps), both prompts of the reel and both real answers (gpt-chat-latest,
+    // 2026-12-22, saved in the reel's data/run.json), and three filled templates. Sources: OpenAI's prompt guides.
+    slug: "two-prompts",
+    category: "guide",
+    published: "2026-12-22",
+    inLanguage: ["ar"],
+    image: {
+      ar: "/resources/two-prompts/og-ar.png",
+      en: "/resources/two-prompts/og-en.png",
+    },
+    file: {
+      path: "/resources/two-prompts/resource_guide.pdf",
+      downloadName: "prompt-template-ar.pdf",
+      type: "application/pdf",
+      pages: 3,
+      bytes: 1170335,
+    },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "qalib", locale: "ar" },
+    text: {
+      ar: {
+        title: "قالب البرومبت: خمس إضافات تخلّي جواب ChatGPT جاهز",
+        description:
+          "القالب اللي يفرق بين جواب عام وجواب جاهز: الدور، التفاصيل، مثال، الشكل، الخطوات. مع برومبتين حقيقيين وجوابهم كما جات، وثلاث قوالب جاهزة.",
+        ogTagline: "نفس الموديل، الفرق في اللي يكتب",
+        ogChips: ["3 صفحات", "5 إضافات", "3 قوالب جاهزة"],
+        intro: [
+          "خالد كتب لـ ChatGPT سطر واحد وجاه إعلان عام فيه [اسم المحل] فاضي. منى كتبت خمس أسطر وجاها إعلان جاهز تنشره.",
+          "هذا القالب هو الأسطر الخمسة: تنسخه وتملأ الفراغات، لأي شي بتنشره أو بترسله لأحد.",
+        ],
+        contents: [
+          { label: "القالب", text: "الخمس إضافات بالترتيب، مع ليش كل وحدة تفرق." },
+          { label: "التجربة", text: "برومبت خالد وبرومبت منى كاملين، والجوابين كما جات من نفس الموديل." },
+          { label: "قوالب جاهزة", text: "إعلان، رسالة لزبون، وخطة مذاكرة، معبّأة وتبدّل الفراغات." },
+          { label: "المصادر", text: "نصائح OpenAI الرسمية لكتابة البرومبت." },
+        ],
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «قالب البرومبت» من GAOBA AI",
+        requirements: ["أي محادثة ذكاء اصطناعي: ChatGPT أو غيره."],
+        footnotes: [
+          {
+            title: "OpenAI",
+            text: "نصائح OpenAI لكتابة برومبت أوضح.",
+            link: { label: "افتح المقال", url: "https://help.openai.com/en/articles/6654000" },
+          },
+        ],
+      },
+      en: {
+        title: "The prompt template: five additions that make a ChatGPT answer ready to use",
+        description:
+          "The template that separates a generic answer from a ready one: role, details, example, format, steps. With two real prompts and their answers as they came, and three ready templates.",
+        ogTagline: "Same model, the difference is who writes",
+        ogChips: ["3 pages", "5 additions", "3 ready templates"],
+        intro: [
+          "Khalid wrote ChatGPT one line and got a generic ad with an empty [shop name]. Mona wrote five lines and got an ad ready to post.",
+          "This template is those five lines: copy it and fill in the blanks, for anything you will post or send to someone.",
+        ],
+        contents: [
+          { label: "The template", text: "The five additions in order, and why each one matters." },
+          { label: "The experiment", text: "Khalid's and Mona's full prompts, and both answers as they came from the same model." },
+          { label: "Ready templates", text: "An ad, a message to a customer and a study plan, filled in for you to adapt." },
+          { label: "Sources", text: "OpenAI's official advice on writing prompts." },
+        ],
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of GAOBA AI's «Prompt template»",
+        requirements: ["Any AI chat: ChatGPT or another."],
+        footnotes: [
+          {
+            title: "OpenAI",
+            text: "OpenAI's best practices for clearer prompts.",
+            link: { label: "Open the article", url: "https://help.openai.com/en/articles/6654000" },
+          },
+        ],
+      },
+    },
+  },
+  {
     // The «Deploy» gift of the reel deploy-7 (REELS/deploy-7 in the reels repo). The PDF is that reel's
     // gift/deploy-7-gaoba.pdf (4 pages), built by gift/build.mjs from gift/guide.html: the seven deploy levels (FTP, Git,
     // Docker, CI/CD, Preview, Blue-Green, Kubernetes), when each is enough, where it hurts and when to move up. Sources are
