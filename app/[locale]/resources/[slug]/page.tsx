@@ -219,14 +219,14 @@ export default async function ResourceDetailsPage({ params }: PageProps) {
                 <section aria-labelledby="setup-title" className="card-paper p-5 sm:p-7">
                   <h2 id="setup-title" className="text-xl font-bold text-fg sm:text-2xl">{txt.setup.title}</h2>
                   <p className="mt-3 leading-relaxed text-fg-2">{txt.setup.text}</p>
-                  {txt.setup.prompt && <PromptBlock text={txt.setup.prompt} {...promptProps} />}
+                  {txt.setup.prompt && <PromptBlock text={txt.setup.prompt} dir={txt.promptDirection} {...promptProps} />}
                 </section>
               )}
 
               {txt.rules && (
                 <section aria-labelledby="rules-title">
                   <h2 id="rules-title" className="title mb-6">
-                    {s.rulesTitle} <span className="mark">{txt.rules.length}</span>
+                    {txt.rulesTitle ?? s.rulesTitle} <span className="mark">{txt.rules.length}</span>
                   </h2>
                   <ol className="space-y-5">
                     {txt.rules.map((rule, i) => (
@@ -240,7 +240,7 @@ export default async function ResourceDetailsPage({ params }: PageProps) {
                           </span>
                           <div className="min-w-0">
                             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
-                              {fill(s.rule, { n: i + 1 })}
+                              {fill(txt.ruleLabel ?? s.rule, { n: i + 1 })}
                             </p>
                             <h3 className="mt-1 text-xl font-bold text-fg sm:text-2xl">{rule.title}</h3>
                           </div>
