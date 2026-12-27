@@ -102,6 +102,91 @@ export const isReelResource = (resource: Resource): resource is ReelResource => 
 const SKILLS_REPO = "https://github.com/Jakeschincariol/instagram-agent-skill"
 const REEL_MAKER_REPO = "https://github.com/A-Gaoba/gaoba-ai-reel-maker-lite"
 
+/** The «كاش» gift of the reel cache-stampede: the same tested files as REELS/cache-stampede/gift/*. */
+const CACHE_CHECK_PROMPT = `افحص مشروعي من مشكلة Cache Stampede. لا تعدّل أي شي قبل ما أوافق.
+
+1. ابحث عن كل مكان نحفظ فيه نتيجة في الـ Cache: في ذاكرة السيرفر، أو Redis، أو غيرها.
+2. لكل مكان، قل لي: لو انتهى وقت النسخة ووصل 100 طلب في نفس اللحظة، كم مرة با ننادي قاعدة البيانات؟ اذكر الملف والسطر.
+3. هل فيه قفل يخلي طلب واحد يجدّد النسخة والباقي ينتظروه؟ وإذا عندي أكثر من سيرفر، هل القفل مشترك بينهم؟
+4. هل النسخ كلها تنتهي في نفس الوقت؟
+5. رتّب الأماكن من الأخطر للأخف في جدول، واقترح أصغر تعديل لكل واحد.
+
+لو ما لقيت مشكلة، قل ذلك بوضوح. لا تخترع.`
+const CACHE_LOCK = `// One server, no libraries
+const store = new Map();   // saved copies
+const waiting = new Map(); // the lock: one request per key
+
+export async function cached(key, ttlMs, load) {
+  const hit = store.get(key);
+  if (hit && hit.until > Date.now()) return hit.value;
+
+  // someone is already fetching it? wait for them
+  if (waiting.has(key)) return waiting.get(key);
+
+  const job = (async () => {
+    const value = await load();
+    // +-10%, so copies do not all expire together
+    const ttl = ttlMs * (0.9 + Math.random() * 0.2);
+    store.set(key, { value, until: Date.now() + ttl });
+    return value;
+  })();
+
+  waiting.set(key, job);
+  try {
+    return await job;
+  } finally {
+    waiting.delete(key);
+  }
+}`
+const CACHE_LOCK_USE = `import { cached } from "./cache-lock.mjs";
+
+const page = await cached("home", 60_000, () => getHomeFromDb());`
+const CACHE_LOCK_REDIS = `// Several servers: the lock lives in Redis (ioredis)
+import { randomUUID } from "node:crypto";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// only the owner may release the lock
+const UNLOCK = \`if redis.call("get", KEYS[1]) == ARGV[1]
+  then return redis.call("del", KEYS[1]) else return 0 end\`;
+
+export async function cachedRedis(redis, key, ttlMs, load, lockMs = 10000) {
+  const lock = key + ":lock", token = randomUUID();
+  const deadline = Date.now() + lockMs * 2;
+
+  while (Date.now() < deadline) {
+    const hit = await redis.get(key);
+    if (hit !== null) return JSON.parse(hit);
+
+    if ((await redis.set(lock, token, "PX", lockMs, "NX")) === "OK") {
+      try {
+        const again = await redis.get(key);
+        if (again !== null) return JSON.parse(again);
+        const value = await load();
+        const ttl = Math.round(ttlMs * (0.9 + Math.random() * 0.2));
+        await redis.set(key, JSON.stringify(value), "PX", ttl);
+        return value;
+      } finally {
+        await redis.eval(UNLOCK, 1, lock, token);
+      }
+    }
+    await sleep(50 + Math.random() * 50);
+  }
+  throw new Error("cache lock timeout: " + key);
+}`
+const CACHE_CHECK = `// Sends many requests at once to your own app, on your machine
+// node check.mjs http://localhost:3000/ 100
+const [url, n = "100"] = process.argv.slice(2);
+if (!url || !["localhost", "127.0.0.1"].includes(new URL(url).hostname)) {
+  console.log("node check.mjs http://localhost:3000/ 100   (localhost only)");
+  process.exit(1);
+}
+const t0 = performance.now();
+const all = await Promise.all(
+  Array.from({ length: +n }, () => fetch(url).then((r) => r.status, () => "failed")),
+);
+const count = {};
+for (const s of all) count[s] = (count[s] ?? 0) + 1;
+console.log(count, Math.round(performance.now() - t0) + " ms");`
+
 /** The ready instructions of first-agent (same text in both site languages: the agent works in Arabic). */
 const FIRST_AGENT_INSTRUCTIONS = `أنت Agent شغلتك وحدة: تلخّص لي إيميل اليوم.
 
@@ -130,6 +215,73 @@ const FIRST_AGENT_INSTRUCTIONS = `أنت Agent شغلتك وحدة: تلخّص �
 - الملخّص كله أقل من 10 أسطر.`
 
 export const resources: Resource[] = [
+  {
+    // The «كاش» gift of the reel cache-stampede. PDF: that reel's gift/cache-stampede-gaoba.pdf (4 pages).
+    slug: "cache-stampede",
+    category: "guide",
+    published: "2026-12-27",
+    inLanguage: ["ar"],
+    image: { ar: "/resources/cache-stampede/og-ar.png", en: "/resources/cache-stampede/og-en.png" },
+    file: { path: "/resources/cache-stampede/resource_guide.pdf", downloadName: "cache-lock-guide-ar.pdf", type: "application/pdf", pages: 4, bytes: 693234 },
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "cache", locale: "ar" },
+    text: {
+      ar: {
+        title: "قفل الـ Cache: الكود جاهز، وطريقة تفحص تطبيقك",
+        description: "الـ Cache انتهى وقته، وكل الناس راحوا لقاعدة البيانات مرة وحدة؟ هذا القفل يخلي طلب واحد يجدّده والباقي ينتظروه.",
+        ogTagline: "10,000 طلب، سؤال واحد",
+        ogChips: ["كود جاهز","برومبت للفحص","سيرفر أو أكثر"],
+        intro: ["مشكلة Cache Stampede: الصفحة المحفوظة انتهى وقتها، وكل اللي فاتحينها يسألوا قاعدة البيانات نفس السؤال في نفس اللحظة. الحل قفل: أول طلب يجيب الجواب، والباقي ينتظروه.","جرّبنا الكود بـ 10,000 طلب في نفس اللحظة على قاعدة بيانات تجريبية: بدون القفل انسألت 10,000 مرة، ومع القفل مرة وحدة."],
+        note: "لو الصفحة تختلف من مستخدم لمستخدم، حط رقم المستخدم في المفتاح، وإلا واحد يشوف بيانات غيره.",
+        promptDirection: "ltr",
+        rulesTitle: "الكود",
+        ruleLabel: "خطوة {n}",
+        rules: [
+          { title: "عندك سيرفر واحد؟ هذا يكفيك", text: "ملف واحد بدون أي مكتبة. احفظه باسم cache-lock.mjs.", prompt: CACHE_LOCK },
+          { title: "كيف تستخدمه", text: "غيّر getHomeFromDb لدالتك اللي تقرأ من قاعدة البيانات.", prompt: CACHE_LOCK_USE },
+          { title: "عندك أكثر من سيرفر؟ حط القفل في Redis", text: "يحتاج مكتبة ioredis. جرّبناه على Redis محاكى مش سيرفر حقيقي، فجرّبه عندك قبل ما ترفعه. خلّ lockMs أطول من أبطأ استعلام عندك.", prompt: CACHE_LOCK_REDIS },
+          { title: "تأكد بنفسك", text: "حط console.log(\"DB\") في الدالة اللي تقرأ من قاعدة البيانات، وفضّي الـ Cache، وشغّل هذا الملف على جهازك. لو طلعت DB مرة وحدة، القفل شغّال.", prompt: CACHE_CHECK },
+          { title: "تستخدم nginx؟", text: "فيه قفل جاهز. حط هذا السطر جنب إعدادات proxy_cache عندك.", prompt: "proxy_cache_lock on;" },
+        ],
+        rulesFile: { title: "برومبت يفحص مشروعك", text: "الصقه في Claude Code أو أي أداة تقرأ مشروعك. يقول لك وين المشكلة، وما يعدّل شي قبل ما توافق.", prompt: CACHE_CHECK_PROMPT },
+        fileLanguage: "العربية، والكود بالإنجليزية",
+        imageAlt: "غلاف «قفل الـ Cache» من GAOBA AI",
+        requirements: ["مشروع Node.js للكود الجاهز. والبرومبت ينفع لأي لغة.","Redis ومكتبة ioredis، لو عندك أكثر من سيرفر."],
+        footnotes: [
+          { title: "المشكلة", text: "شرح Cache stampede وطرق منعها.", link: { label: "افتح الصفحة", url: "https://en.wikipedia.org/wiki/Cache_stampede" } },
+          { title: "قفل nginx", text: "الصفحة الرسمية لـ proxy_cache_lock.", link: { label: "افتح الصفحة", url: "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_lock" } },
+          { title: "أمر SET في Redis", text: "الصفحة الرسمية، وفيها طريقة القفل.", link: { label: "افتح الصفحة", url: "https://redis.io/docs/latest/commands/set/" } },
+        ],
+      },
+      en: {
+        title: "The cache lock: ready code, and how to check your app",
+        description: "Your cache expired and everyone hit the database at once? This lock lets one request renew it while the rest wait.",
+        ogTagline: "10,000 requests, one query",
+        ogChips: ["ready code","check prompt","one or more servers"],
+        intro: ["Cache stampede: a cached page expires, and everyone who has it open asks the database the same question at the same moment. The fix is a lock: the first request fetches the answer and the rest wait for it.","We tested the code with 10,000 requests at once against a simulated database: 10,000 queries without the lock, one with it."],
+        note: "If the page differs per user, put the user id in the key, or one user will see another's data.",
+        promptDirection: "ltr",
+        rulesTitle: "The code:",
+        ruleLabel: "Step {n}",
+        rules: [
+          { title: "One server? This is enough", text: "One file, no libraries. Save it as cache-lock.mjs.", prompt: CACHE_LOCK },
+          { title: "How to use it", text: "Replace getHomeFromDb with your own function that reads the database.", prompt: CACHE_LOCK_USE },
+          { title: "Several servers? Put the lock in Redis", text: "Needs ioredis. We tested it on a simulated Redis, not a real server, so test it on yours before you ship it. Keep lockMs longer than your slowest query.", prompt: CACHE_LOCK_REDIS },
+          { title: "Check it yourself", text: "Put console.log(\"DB\") in the function that reads the database, clear the cache, and run this file on your machine. If DB prints once, the lock works.", prompt: CACHE_CHECK },
+          { title: "Using nginx?", text: "It has a lock built in. Add this line next to your proxy_cache settings.", prompt: "proxy_cache_lock on;" },
+        ],
+        rulesFile: { title: "A prompt that checks your project", text: "Paste it into Claude Code or any tool that reads your project (it is in Arabic). It shows where the problem is and changes nothing until you agree.", prompt: CACHE_CHECK_PROMPT },
+        fileLanguage: "Arabic, code in English",
+        imageAlt: "Cover of “The cache lock” by GAOBA AI",
+        requirements: ["A Node.js project for the ready code. The prompt works for any language.","Redis and ioredis, if you run several servers."],
+        footnotes: [
+          { title: "The problem", text: "What a cache stampede is and how to prevent it.", link: { label: "Open the page", url: "https://en.wikipedia.org/wiki/Cache_stampede" } },
+          { title: "The nginx lock", text: "Official page for proxy_cache_lock.", link: { label: "Open the page", url: "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_lock" } },
+          { title: "Redis SET", text: "Official page, including the locking pattern.", link: { label: "Open the page", url: "https://redis.io/docs/latest/commands/set/" } },
+        ],
+      },
+    },
+  },
   {
     // The «وكيل» gift of the reel first-agent (REELS/first-agent in the reels repo). The PDF is that reel's
     // gift/first-agent-gaoba.pdf (4 pages), built by gift/build.mjs from gift/guide.html; the prompts are gift/*.txt.
