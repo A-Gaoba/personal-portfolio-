@@ -214,7 +214,96 @@ const FIRST_AGENT_INSTRUCTIONS = `أنت Agent شغلتك وحدة: تلخّص �
 - لا تخترع. لو ما فيه إيميلات، قل «ما فيه جديد».
 - الملخّص كله أقل من 10 أسطر.`
 
+/** The «مكتبة» gift of the reel fake-package: same files as REELS/fake-package/gift/*. */
+const PACKAGE_CHECK_PROMPT = `قبل ما تضيف أي مكتبة لمشروعي، افحصها وورّني الدليل:
+1. هل هي موجودة في npm أو PyPI؟ أعطني رابط صفحتها.
+2. متى انضافت أول مرة؟ وكم تحميلها في الأسبوع؟
+3. مين صاحبها؟ ووين الكود المصدري؟
+4. هل فيه مكتبة أشهر تسوي نفس الشي، أو نقدر نكتبها بأنفسنا؟
+لو عمرها أقل من شهر، أو ما لقيت صاحبها، لا تنزّلها. قل لي أول.
+لا تشغّل npm install أو pip install قبل ما أوافق.`
+
 export const resources: Resource[] = [
+  {
+    // The «مكتبة» gift of the reel fake-package: that reel's gift/check-packages.mjs and gift/package-check-gaoba.pdf (2 pages).
+    slug: "package-check",
+    category: "tool",
+    published: "2026-12-29",
+    inLanguage: ["ar"],
+    image: { ar: "/resources/package-check/og-ar.png", en: "/resources/package-check/og-en.png" },
+    file: { path: "/resources/package-check/resource_guide.pdf", downloadName: "package-check-guide-ar.pdf", type: "application/pdf", pages: 2, bytes: 628825 },
+    extras: [
+      {
+        path: "/resources/package-check/check-packages.zip",
+        downloadName: "check-packages.zip",
+        type: "application/zip",
+        bytes: 4027,
+        files: ["check-packages.mjs"],
+        text: {
+          ar: { title: "الأداة: check-packages.mjs", description: "ملف واحد بدون أي مكتبة. فك الضغط، وحطه في مجلد مشروعك." },
+          en: { title: "The tool: check-packages.mjs", description: "One file, no dependencies. Unzip it into your project folder. Its messages are in Arabic." },
+        },
+      },
+    ],
+    preparedBy: "GAOBA AI (@a_gaoba)",
+    shortLink: { code: "maktaba", locale: "ar" },
+    text: {
+      ar: {
+        title: "فاحص المكتبات: قبل ما تنزّل مكتبة وهمية",
+        description: "ملف واحد يفحص كل مكتبات مشروعك: موجودة أصلًا؟ متى انضافت؟ ومين صاحبها؟",
+        ogTagline: "موجودة؟ متى انضافت؟ مين صاحبها؟",
+        ogChips: ["أداة جاهزة", "npm", "PyPI"],
+        intro: ["الذكاء الاصطناعي يخترع أحيانًا أسماء مكتبات مش موجودة. لو أحد سجّل الاسم قبلك، كوده يدخل جهازك أول ما تنزّلها.", "هذه الأداة تقرأ package.json وrequirements.txt، وتفحص كل اسم في npm وPyPI. ما تنزّل شي، وما تغيّر شي في مشروعك."],
+        note: "علامة ✓ معناها «ما عليها علامات خطر»، مش «آمنة مية بالمية». الأداة ما تقرأ كود المكتبة، وتفحص المكتبات المكتوبة في ملفك بس، مش اللي داخلها.",
+        promptDirection: "ltr",
+        rulesTitle: "كيف تستخدمها",
+        ruleLabel: "خطوة {n}",
+        rules: [
+          { title: "شغّلها على مشروعك", text: "نزّل ملف ZIP من قسم «ملفات إضافية» تحت، وفك الضغط، وحط الملف في مجلد مشروعك. بعدها افتح الـ Terminal هناك.", prompt: "node check-packages.mjs" },
+          { title: "أو افحص مكتبة وحدة قبل ما تنزّلها", text: "غيّر zod أو requests لاسم المكتبة اللي تبغاها.", prompt: "node check-packages.mjs --npm zod\nnode check-packages.mjs --pip requests" },
+          { title: "اقرأ النتيجة", text: "«وقّف»: مش موجودة، أو عمرها أقل من 30 يوم، أو موقوفة لأسباب أمنية. «شيّكها»: عمرها أقل من 6 شهور، أو تحميلها قليل، أو ما لها رابط كود. لما جرّبناها يوم 29 ديسمبر 2026: huggingface-cli طلعت مش موجودة، وunused-imports موقوفة لأسباب أمنية." },
+          { title: "طلع لك أحمر؟", text: "لا تنزّلها. افتح الصفحة الرسمية للأداة اللي تبغاها وانسخ الاسم منها. ولو نزّلتها من قبل وما تعرف صاحبها: احذفها، وغيّر المفاتيح وكلمات السر اللي كانت على الجهاز." },
+        ],
+        rulesFile: { title: "برومبت يخلي الـ Agent يفحص قبل ما ينزّل", text: "الصقه في CLAUDE.md أو AGENTS.md، أو في بداية المحادثة.", prompt: PACKAGE_CHECK_PROMPT },
+        fileLanguage: "العربية",
+        imageAlt: "غلاف «فاحص المكتبات» من GAOBA AI",
+        requirements: ["Node.js 18 أو أحدث، حتى لو مشروعك Python.", "إنترنت: الأداة ترسل أسماء المكتبات بس، لمواقع npm وPyPI الرسمية."],
+        footnotes: [
+          { title: "كود الأداة", text: "اقرأه قبل ما تشغّله، مثل أي ملف تنزّله.", link: { label: "افتح الصفحة", url: "https://gaoba.vercel.app/resources/package-check/check-packages.mjs" } },
+          { title: "تجربة الباحث", text: "سجّل اسم مكتبة يخترعها الذكاء الاصطناعي، وحط فيه مكتبة فاضية.", link: { label: "افتح الصفحة", url: "https://www.lasso.security/blog/ai-package-hallucinations" } },
+          { title: "أكثر من 15 ألف تحميل", text: "تقرير The Register، وفيه مشروع Alibaba.", link: { label: "افتح الصفحة", url: "https://www.theregister.com/2024/03/28/ai_bots_hallucinate_software_packages/" } },
+          { title: "دراسة USENIX", text: "كم مرة تخترع الموديلات أسماء مكتبات.", link: { label: "افتح الصفحة", url: "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen" } },
+        ],
+      },
+      en: {
+        title: "Package checker: before you install a made-up package",
+        description: "One file that checks every package your project asks for: does it exist, when was it added, and who owns it?",
+        ogTagline: "Does it exist? How old? Who owns it?",
+        ogChips: ["ready tool", "npm", "PyPI"],
+        intro: ["AI models sometimes invent package names. If someone registered that name before you, their code enters your machine when you install it.", "This tool reads package.json and requirements.txt and checks every name on npm and PyPI. It installs nothing and changes nothing in your project."],
+        note: "A ✓ means “no warning signs”, not “completely safe”. The tool does not read a package's code, and it checks only the packages listed in your file, not the ones inside them.",
+        promptDirection: "ltr",
+        rulesTitle: "How to use it:",
+        ruleLabel: "Step {n}",
+        rules: [
+          { title: "Run it on your project", text: "Download the ZIP under “Extra files” below, unzip it into your project folder and open a terminal there.", prompt: "node check-packages.mjs" },
+          { title: "Or check one package before you install it", text: "Replace zod or requests with the package you want.", prompt: "node check-packages.mjs --npm zod\nnode check-packages.mjs --pip requests" },
+          { title: "Read the result", text: "Red (وقّف, stop): missing, under 30 days old, or blocked for security. Yellow (شيّكها, check it): under 6 months old, few downloads, or no source link. When we ran it on 2026-12-29, huggingface-cli was missing and unused-imports was blocked for security." },
+          { title: "Got a red one?", text: "Do not install it. Open the official page of the tool you want and copy the name from there. If you already installed it and do not know its owner, remove it and change the keys and passwords that were on that machine." },
+        ],
+        rulesFile: { title: "A prompt that makes the agent check first", text: "Paste it into CLAUDE.md, AGENTS.md or the start of the chat (it is in Arabic).", prompt: PACKAGE_CHECK_PROMPT },
+        fileLanguage: "Arabic",
+        imageAlt: "Cover of “Package checker” by GAOBA AI",
+        requirements: ["Node.js 18 or newer, even for a Python project.", "Internet: the tool sends package names only, to the official npm and PyPI sites."],
+        footnotes: [
+          { title: "The tool's code", text: "Read it before you run it, like any file you download.", link: { label: "Open the page", url: "https://gaoba.vercel.app/resources/package-check/check-packages.mjs" } },
+          { title: "The researcher's test", text: "He registered a package name AI had invented and uploaded an empty package.", link: { label: "Open the page", url: "https://www.lasso.security/blog/ai-package-hallucinations" } },
+          { title: "More than 15,000 downloads", text: "The Register's report, including the Alibaba project.", link: { label: "Open the page", url: "https://www.theregister.com/2024/03/28/ai_bots_hallucinate_software_packages/" } },
+          { title: "USENIX study", text: "How often models invent package names.", link: { label: "Open the page", url: "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen" } },
+        ],
+      },
+    },
+  },
   {
     // The «كاش» gift of the reel cache-stampede. PDF: that reel's gift/cache-stampede-gaoba.pdf (4 pages).
     slug: "cache-stampede",
