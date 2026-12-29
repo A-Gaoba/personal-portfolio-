@@ -520,6 +520,7 @@ const en = {
     modelSize: "Size",
     modelPage: "Model page",
     runCommand: "Run command",
+    openRepo: "Open the code on GitHub",
     guideDownloadText: "Everything on this page, in one PDF to keep on your phone or computer.",
   },
 

@@ -913,6 +913,7 @@ const ar: Messages = {
     modelSize: "الحجم",
     modelPage: "صفحة النموذج",
     runCommand: "أمر التشغيل",
+    openRepo: "افتح الكود على GitHub",
     guideDownloadText: "كل ما في هذه الصفحة، في ملف PDF واحد تحفظه على جوالك أو جهازك.",
   },
 

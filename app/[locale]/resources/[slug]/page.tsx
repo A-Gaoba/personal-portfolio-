@@ -142,7 +142,13 @@ export default async function ResourceDetailsPage({ params }: PageProps) {
               <p className="lede">{txt.description}</p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={r.file.path} target="_blank" rel="noopener" className="btn btn-brand">
+                {r.repo && (
+                  <a href={r.repo.url} target="_blank" rel="noopener noreferrer" className="btn btn-brand">
+                    <Github className="h-5 w-5" aria-hidden="true" />
+                    {s.openRepo}
+                  </a>
+                )}
+                <a href={r.file.path} target="_blank" rel="noopener" className={r.repo ? "btn btn-line" : "btn btn-brand"}>
                   <FileText className="h-5 w-5" aria-hidden="true" />
                   {s.viewPdf}
                 </a>
@@ -151,6 +157,12 @@ export default async function ResourceDetailsPage({ params }: PageProps) {
                   {s.download}
                 </a>
               </div>
+              {r.repo && (
+                <div>
+                  <p className="text-sm font-semibold text-fg-2">{s.runCommand}</p>
+                  <PromptBlock text={r.repo.command} {...promptProps} label={s.runCommand} compact />
+                </div>
+              )}
               <p className="flex items-start gap-2 text-sm text-fg-muted">
                 <Info className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
                 {s.inAppHint}
