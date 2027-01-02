@@ -1,0 +1,31 @@
+// All the text of the /skill page.
+export const content = {
+  ar: {
+    title: "تريد السكيل؟",
+    lede: "«استوديو المحتوى» سكيل في Claude Code، تجهّز معك فيديوهاتك بوجهك أو بدونه. اكتب إيميلك ونرسل لك الرابط.",
+    price: "السعر 20 دولار، مرة واحدة.",
+    email: "إيميلك",
+    submit: "أرسل",
+    sending: "جاري الإرسال...",
+    badEmail: "اكتب إيميل صحيح.",
+    failed: "ما وصل طلبك. جرّب مرة ثانية.",
+    done: "تمام، وصلنا إيميلك. بنرسل لك الرابط.",
+    examples: "أمثلة من السكيل",
+    videos: ["قصة كاملة", "برومو سريع", "قصة حقيقية", "إعلان قصير", "سينمائي", "شرح هادئ"],
+    voices: "الأصوات مولّدة بالذكاء الاصطناعي.",
+  },
+  en: {
+    title: "Want the Skill?",
+    lede: "“Content Studio” is a Claude Code Skill that builds your videos with you, on camera or not. Leave your email and we will send you the link.",
+    price: "$20, one time.",
+    email: "Your email",
+    submit: "Send",
+    sending: "Sending...",
+    badEmail: "Enter a valid email.",
+    failed: "Your request did not arrive. Please try again.",
+    done: "Got it. We will send you the link.",
+    examples: "Made with the Skill",
+    videos: ["Full story", "Fast promo", "True story", "Short ad", "Cinematic", "Calm explainer"],
+    voices: "The voices are AI-generated. The videos are in Arabic.",
+  },
+} as const
