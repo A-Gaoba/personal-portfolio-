@@ -2,7 +2,7 @@
 export const content = {
   ar: {
     title: "تريد السكيل؟",
-    lede: "«استوديو المحتوى» سكيل في Claude Code، تجهّز معك فيديوهاتك بوجهك أو بدونه. اكتب إيميلك ونرسل لك الرابط.",
+    lede: "«استوديو المحتوى» سكيل تساعدك تعمل فيديوهات باستخدام Claude Code. اكتب إيميلك ونرسل لك الرابط.",
     price: "السعر 20 دولار، مرة واحدة.",
     email: "إيميلك",
     submit: "أرسل",
@@ -16,7 +16,7 @@ export const content = {
   },
   en: {
     title: "Want the Skill?",
-    lede: "“Content Studio” is a Claude Code Skill that builds your videos with you, on camera or not. Leave your email and we will send you the link.",
+    lede: "“Content Studio” is a Skill that helps you make videos with Claude Code. Leave your email and we will send you the link.",
     price: "$20, one time.",
     email: "Your email",
     submit: "Send",
